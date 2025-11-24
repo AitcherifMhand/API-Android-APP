@@ -1,4 +1,4 @@
-package com.example.nasamarsrovergallery.ui.theme
+package com.example.rickandmortyworld.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

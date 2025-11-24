@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.nasamarsrovergallery"
+    namespace = "com.example.rickandmortyworld"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.nasamarsrovergallery"
+        applicationId = "com.example.rickandmortyworld"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -40,7 +40,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -56,4 +55,8 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.1")
+    implementation("com.squareup.retrofit2:converter-moshi:2.9.0")
+    implementation("io.coil-kt:coil-compose:2.2.2")
 }

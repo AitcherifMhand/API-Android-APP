@@ -1,4 +1,4 @@
-package com.example.nasamarsrovergallery.ui.theme
+package com.example.rickandmortyworld.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

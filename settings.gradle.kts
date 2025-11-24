@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NASA Mars Rover Gallery"
+rootProject.name = "Rick and Morty World "
 include(":app")
  
