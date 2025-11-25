@@ -12,7 +12,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.thedisneygallery.ui.theme.TheDisneyGalleryTheme
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import retrofit2.Retrofit
+import retrofit2.converter.moshi.MoshiConverterFactory
 
+//const val BASE_URL = "https://api.disneyapi.dev/"
+//val moshiBuilder = Moshi.Builder()
+//    .add(KotlinJsonAdapterFactory())
+//    .build()
+//private val retrofit = Retrofit.Builder()
+//    .baseUrl(BASE_URL)
+//    .addConverterFactory(MoshiConverterFactory.create(moshiBuilder))
+//    .build()
+//object APIService{
+//    val retrofitPhotosService : DisneyAPIService by lazy {
+//        retrofit.create(DisneyAPIService::class.java) }
+//}
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +49,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
-        text = "Hello $name!",
+        text = "You are very not lucky $name!",
         modifier = modifier
     )
 }
