@@ -2,10 +2,10 @@ package com.example.thedisneygallery.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val MidnightKingdomBlue = Color(0xFF1E2A45)
+val GlowGold = Color(0xFFFFC857)
+val StarWhite = Color(0xFFF2F4F7)
+val RoyalCastleBlue = Color(0xFF3B6FB6)
+val GoldenWish = Color(0xFFF7C948)
+val CloudWhite = Color(0xFFFFFFFF)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)

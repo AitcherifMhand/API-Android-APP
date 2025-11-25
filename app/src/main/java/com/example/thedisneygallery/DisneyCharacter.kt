@@ -3,7 +3,7 @@ data class DisneyCharacter(
     val allies: List<Any>,
     val enemies: List<Any>,
     val films: List<String>,
-    val imageUrl: String,
+    val imageUrl: String?,
     val name: String,
     val parkAttractions: List<String>,
     val shortFilms: List<String>,
