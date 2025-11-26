@@ -1,3 +1,8 @@
+import androidx.room.Room
+import com.example.thedisneygallery.AppDataBase
+
+//val applicationContext: Any
+
 //package com.example.thedisneygallery
 //
 //import DisneyCharacter
@@ -29,4 +34,12 @@
 //            }
 //        }
 //    }
+//}
+//val db = Room.databaseBuilder(
+//    applicationContext,
+//    AppDataBase::class.java, "database-name"
+//).build()
+//
+//private fun ERROR.build() {
+//    TODO("Not yet implemented")
 //}
