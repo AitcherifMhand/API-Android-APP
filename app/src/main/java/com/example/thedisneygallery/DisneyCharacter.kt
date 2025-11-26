@@ -1,9 +1,19 @@
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "Disney_Character")
 data class DisneyCharacter(
+    @ColumnInfo(name = "id")
     val _id: Int,
+    @ColumnInfo(name = "allies")
     val allies: List<Any>,
+    @ColumnInfo(name = "enemies")
     val enemies: List<Any>,
+
     val films: List<String>,
     val imageUrl: String?,
+    @PrimaryKey(autoGenerate = false)
     val name: String,
     val parkAttractions: List<String>,
     val shortFilms: List<String>,
