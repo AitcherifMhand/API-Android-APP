@@ -8,6 +8,10 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import retrofit2.Retrofit
+import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Path
 
@@ -18,7 +22,18 @@ public interface DisneyAPIService {
     @GET("character/{id}")
     suspend fun getCharacterByID(@Path("id") id: Int): DisneyJSON
 }
-
+const val BASE_URL = "https://api.disneyapi.dev/"
+val moshiBuilder = Moshi.Builder()
+    .add(KotlinJsonAdapterFactory())
+    .build()
+private val retrofit = Retrofit.Builder()
+    .baseUrl(BASE_URL)
+    .addConverterFactory(MoshiConverterFactory.create(moshiBuilder))
+    .build()
+object APIService{
+    val retrofitPhotosService : DisneyAPIService by lazy {
+        retrofit.create(DisneyAPIService::class.java) }
+}
 @Dao
 interface DisneyCharacterDAO{
 //    @Query("SELECT * FROM $Disney_Character")

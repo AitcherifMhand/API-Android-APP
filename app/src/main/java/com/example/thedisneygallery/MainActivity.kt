@@ -29,18 +29,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 
-const val BASE_URL = "https://api.disneyapi.dev/"
-val moshiBuilder = Moshi.Builder()
-    .add(KotlinJsonAdapterFactory())
-    .build()
-private val retrofit = Retrofit.Builder()
-    .baseUrl(BASE_URL)
-    .addConverterFactory(MoshiConverterFactory.create(moshiBuilder))
-    .build()
-object APIService{
-    val retrofitPhotosService : DisneyAPIService by lazy {
-        retrofit.create(DisneyAPIService::class.java) }
-}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,11 +77,12 @@ fun ResultsScreen(viewModel: DisneyAPIViewModel, modifier: Modifier = Modifier) 
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         Text(
-                            text = character.name,
+                            text = character.name +"\n" +character.tvShows.toString(),
                             style = MaterialTheme.typography.bodyLarge ,
                             modifier = Modifier.fillMaxSize().background(color = MaterialTheme.colorScheme.secondary)
 
                         )
+
                     }
                 }
             }
