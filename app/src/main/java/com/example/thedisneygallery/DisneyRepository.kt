@@ -7,33 +7,35 @@ import java.net.UnknownHostException
 
 
 import DisneyCharacter
+import android.util.Log
 
 sealed class AppError : Exception() {
     object NetworkError : AppError()
     object ServerError : AppError()
     object ExternalServiceError : AppError()
-    object NoWifi : AppError()
-    object InvalidDNS : AppError()
+    object UnknownError : AppError()
 }
 
 sealed class Result<out S, out E> {
     data class Success<out S>(val data: S) : Result<S, Nothing>()
-    data class Error<out E>(val error: E) : Result<Nothing,E>()
+    data class Error<out E>(val error: E) : Result<Nothing, E>()
 }
 class DisneyRepository(private val apiService: DisneyAPIService) {
-    suspend fun getCharacters(): Result<List<DisneyCharacter>,AppError> {
+    init {
+        Log.d("Creation de DisneyRepository", "Successfully Created")
+    }
+    suspend fun getCharacters(): Result<List<DisneyCharacter>, AppError> {
         return try {
             val response = apiService.getAllCharacters()
-
             Result.Success(response.data)
-
         } catch (e: Exception) {
-            when (e) {
-                is UnknownHostException -> Result.Error(AppError.NetworkError)
-                is IOException -> Result.Error(AppError.ServerError)
-                else -> Result.Error(AppError.ExternalServiceError)
+            val appError = when (e) {
+                is java.net.UnknownHostException -> AppError.NetworkError
+                is java.io.IOException -> AppError.ServerError
+                else -> AppError.ExternalServiceError
             }
-        } as Result<List<DisneyCharacter>, AppError>
+            Result.Error(appError)
+        }
     }
 }
 //val db = Room.databaseBuilder(

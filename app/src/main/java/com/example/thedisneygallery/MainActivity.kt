@@ -34,7 +34,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val disneyViewModel: DisneyAPIViewModel by viewModels()
+        val disneyViewModel: DisneyAPIViewModel by viewModels {
+            DisneyViewModelFactory()
+        }
         setContent {
             TheDisneyGalleryTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
