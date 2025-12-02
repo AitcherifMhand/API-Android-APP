@@ -1,13 +1,11 @@
-package com.example.thedisneygallery
-import androidx.room.Room
-import com.example.thedisneygallery.DisneyAPIService
+package com.example.thedisneygallery.commun.features.domain.repository
+import com.example.thedisneygallery.commun.features.characters.data.remote.DisneyAPIService
+
+
+import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
+import android.util.Log
 import java.io.IOException
 import java.net.UnknownHostException
-
-
-
-import DisneyCharacter
-import android.util.Log
 
 sealed class AppError : Exception() {
     object NetworkError : AppError()
@@ -30,8 +28,8 @@ class DisneyRepository(private val apiService: DisneyAPIService) {
             Result.Success(response.data)
         } catch (e: Exception) {
             val appError = when (e) {
-                is java.net.UnknownHostException -> AppError.NetworkError
-                is java.io.IOException -> AppError.ServerError
+                is UnknownHostException -> AppError.NetworkError
+                is IOException -> AppError.ServerError
                 else -> AppError.ExternalServiceError
             }
             Result.Error(appError)
@@ -42,7 +40,7 @@ class DisneyRepository(private val apiService: DisneyAPIService) {
 //    applicationContext,
 //    AppDataBase::class.java, "database-name"
 //).build()
-//
+
 //private fun ERROR.build() {
 //    TODO("Not yet implemented")
 //}

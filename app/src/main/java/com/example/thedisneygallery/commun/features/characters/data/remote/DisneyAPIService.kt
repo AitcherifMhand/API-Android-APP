@@ -1,13 +1,6 @@
-package com.example.thedisneygallery
+package com.example.thedisneygallery.commun.features.characters.data.remote
 
-import DisneyCharacter
-import DisneyJSON
-import androidx.room.Dao
-import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
-import androidx.room.Query
-import androidx.room.Update
+import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import retrofit2.Retrofit
@@ -34,20 +27,20 @@ object APIService{
     val retrofitPhotosService : DisneyAPIService by lazy {
         retrofit.create(DisneyAPIService::class.java) }
 }
-@Dao
-interface DisneyCharacterDAO{
+//@Dao
+//interface DisneyCharacterDAO{
 //    @Query("SELECT * FROM $Disney_Character")
-//    suspend fun getAllCharacters(): List<DisneyCharacter>
+//    suspend fun getAllCharacters(): List<com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter>
 //
 //    @Query("SELECT * FROM $Disney_Character WHERE id = :id")
-//    suspend fun getCharacterByID(id: Int): DisneyCharacter
+//    suspend fun getCharacterByID(id: Int): com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 //
 //    @Insert(onConflict = OnConflictStrategy.IGNORE)
-//    suspend fun insertCharacter(character: DisneyCharacter)
+//    suspend fun insertCharacter(character: com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter)
 //    @Update
-//    suspend fun updateCharacter(character: DisneyCharacter)
+//    suspend fun updateCharacter(character: com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter)
 //    @Delete
-//    suspend fun deleteCharacter(character: DisneyCharacter)
+//    suspend fun deleteCharacter(character: com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter)
 //    @Query("DELETE FROM $Disney_Character")
 //    fun deleteAll()
-}
+//}

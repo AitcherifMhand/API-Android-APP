@@ -20,14 +20,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
+import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyViewModelFactory
 import com.example.thedisneygallery.ui.theme.TheDisneyGalleryTheme
-import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import retrofit2.Retrofit
-import retrofit2.converter.moshi.MoshiConverterFactory
 
 
 class MainActivity : ComponentActivity() {
@@ -40,7 +37,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             TheDisneyGalleryTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ResultsScreen(disneyViewModel, Modifier.padding(innerPadding))
+                    ResultsScreen(disneyViewModel, Modifier
+                        .padding(innerPadding))
                 }
             }
         }
