@@ -9,9 +9,9 @@ data class DisneyCharacter(
     @ColumnInfo(name = "id")
     val _id: Int,
     @ColumnInfo(name = "allies")
-    val allies: List<Any>,
+    val allies: List<String>,
     @ColumnInfo(name = "enemies")
-    val enemies: List<Any>,
+    val enemies: List<String>,
 
     val films: List<String>,
     val imageUrl: String?,

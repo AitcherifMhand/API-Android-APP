@@ -9,7 +9,7 @@ import com.example.thedisneygallery.commun.features.domain.usecases.GetCharacter
 class DisneyViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(DisneyAPIViewModel::class.java)) {
-            val apiService = APIService.retrofitPhotosService
+            val apiService = APIService.retrofitDisneyService
 
             val repositoryImpl = DisneyRepository(apiService)
 

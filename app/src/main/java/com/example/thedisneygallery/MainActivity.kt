@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.thedisneygallery.commun.features.presentation.ui.CharactersScreen
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyViewModelFactory
 import com.example.thedisneygallery.ui.theme.TheDisneyGalleryTheme
@@ -34,57 +35,10 @@ class MainActivity : ComponentActivity() {
         val disneyViewModel: DisneyAPIViewModel by viewModels {
             DisneyViewModelFactory()
         }
+
         setContent {
             TheDisneyGalleryTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ResultsScreen(disneyViewModel, Modifier
-                        .padding(innerPadding))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "You are very not lucky $name!",
-        modifier = modifier
-    )
-}
-
-@Composable
-fun ResultsScreen(viewModel: DisneyAPIViewModel, modifier: Modifier = Modifier) {
-    val characters = viewModel.results.value
-    val errorMessage = viewModel.errMessage.value
-
-    Box(modifier = modifier) {
-        if (errorMessage.isNotEmpty()) {
-            Text(
-                text = errorMessage,
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(16.dp)
-            )
-        } else {
-            LazyColumn {
-                items(characters) { character ->
-                    Row(modifier = Modifier.padding(16.dp)) {
-                        AsyncImage(
-                            model = character.imageUrl,
-                            contentDescription = character.name,
-                            modifier = Modifier.size(80.dp)
-                                .background(color = MaterialTheme.colorScheme.primary)
-                        )
-                        Spacer(modifier = Modifier.width(16.dp))
-                        Text(
-                            text = character.name +"\n" +character.tvShows.toString(),
-                            style = MaterialTheme.typography.bodyLarge ,
-                            modifier = Modifier.fillMaxSize().background(color = MaterialTheme.colorScheme.secondary)
-
-                        )
-
-                    }
-                }
+                CharactersScreen(viewModel = disneyViewModel)
             }
         }
     }

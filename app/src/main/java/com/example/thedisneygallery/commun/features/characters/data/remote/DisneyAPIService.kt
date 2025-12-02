@@ -1,5 +1,6 @@
 package com.example.thedisneygallery.commun.features.characters.data.remote
 
+import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -12,9 +13,13 @@ public interface DisneyAPIService {
     @GET("character")
     suspend fun getAllCharacters(): DisneyJSON
 
+    @GET("character")
+    suspend fun getCharacterId(): Int
+
     @GET("character/{id}")
     suspend fun getCharacterByID(@Path("id") id: Int): DisneyJSON
 }
+
 const val BASE_URL = "https://api.disneyapi.dev/"
 val moshiBuilder = Moshi.Builder()
     .add(KotlinJsonAdapterFactory())
@@ -23,9 +28,11 @@ private val retrofit = Retrofit.Builder()
     .baseUrl(BASE_URL)
     .addConverterFactory(MoshiConverterFactory.create(moshiBuilder))
     .build()
-object APIService{
-    val retrofitPhotosService : DisneyAPIService by lazy {
-        retrofit.create(DisneyAPIService::class.java) }
+
+object APIService {
+    val retrofitDisneyService: DisneyAPIService by lazy {
+        retrofit.create(DisneyAPIService::class.java)
+    }
 }
 //@Dao
 //interface DisneyCharacterDAO{

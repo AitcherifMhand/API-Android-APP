@@ -1,14 +1,19 @@
 package com.example.thedisneygallery.commun.features.presentation.viewmodels
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.error
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.thedisneygallery.commun.features.domain.repository.AppError
-import com.example.thedisneygallery.commun.features.domain.repository.Result
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
+import com.example.thedisneygallery.commun.features.presentation.ui.DisneyUIState
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.net.UnknownHostException
 
 class DisneyAPIViewModel(
     private val getCharactersUseCase: GetCharactersUseCase
@@ -18,28 +23,39 @@ class DisneyAPIViewModel(
     val results: State<List<DisneyCharacter>> = _results
 
     var errMessage = mutableStateOf("")
-
+    private val _uiState = MutableStateFlow<DisneyUIState>(DisneyUIState.Loading)
+    val uiState = _uiState.asStateFlow()
     init {
         getResults()
     }
 
+    private val _GridMode = MutableStateFlow(false)
+    val GridMode = _GridMode.asStateFlow()
+
+    fun setGridMode(Grid: Boolean) {
+        _GridMode.value = Grid
+    }
+
+
+
     private fun getResults() {
         viewModelScope.launch {
+            _uiState.value = DisneyUIState.Loading
+
             val result = getCharactersUseCase()
 
-            when (result) {
-                is Result.Success -> {
-                    _results.value = result.data
-                    errMessage.value = ""
-                }
-                is Result.Error -> {
-                    errMessage.value = when(result.error) {
-                        is AppError.NetworkError -> "No Internet Connection"
-                        is AppError.ServerError -> "Server Error"
-                        else -> "An unexpected error occurred"
+            result.fold(
+                onSuccess = { characters ->
+                    _uiState.value = DisneyUIState.Success(characters)
+                },
+                onFailure = { exception ->
+                    val message = when (exception) {
+                        is UnknownHostException -> "Pas de connexion internet"
+                        else -> "Une erreur est survenue: ${exception.message}"
                     }
+                    _uiState.value = DisneyUIState.Error(message)
                 }
-            }
+            )
         }
     }
 }
