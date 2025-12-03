@@ -92,3 +92,8 @@ fun favouriteBtn(){
 
 }
 }
+
+@Composable
+fun CharacterDetailScreen(){
+    Text(text = "Character Detail Screen")
+}
