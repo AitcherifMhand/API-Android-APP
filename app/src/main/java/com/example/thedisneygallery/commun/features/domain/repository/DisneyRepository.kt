@@ -5,12 +5,16 @@ import com.example.thedisneygallery.commun.features.characters.data.remote.Disne
 
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import android.util.Log
+import com.example.thedisneygallery.commun.features.characters.data.local.dao.DisneyCharacterDao
 import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import java.io.IOException
 import java.net.UnknownHostException
 
 
-class DisneyRepository(private val apiService: DisneyAPIService) : CharactersRepository {
+class DisneyRepository(
+    private val apiService: DisneyAPIService,
+    private val daoCharacter: DisneyCharacterDao
+) : CharactersRepository {
     init {
         Log.d("Creation de DisneyRepository", "Successfully Created")
     }
@@ -18,15 +22,23 @@ class DisneyRepository(private val apiService: DisneyAPIService) : CharactersRep
     override suspend fun getCharacters(): Result<List<DisneyCharacter>> {
         return try {
             val response = apiService.getAllCharacters()
+            val remoteCharacters = response.data
+            daoCharacter.insertAllCharacters(remoteCharacters)
+            val localCharacters = daoCharacter.getAllCharacters()
             Log.d("Response", response.toString())
             Result.success(response.data)
         } catch (e: Exception) {
-            Log.e("Error fetching characters", e.toString())
-            Result.failure(e)
+            var localCharacters = daoCharacter.getAllCharacters()
+            if (localCharacters.isNotEmpty()) {
+                Log.d("Error fetching characters remotely, using local data", e.toString())
+                Result.success(localCharacters)
+            } else {
+                Log.e("Error fetching characters", e.toString())
+                Result.failure(e)
+            }
         }
     }
 }
-
 //    override suspend fun getCharacterById(id: Int): Result<DisneyJSON> {
 ////        return try {
 ////            val response = apiService.getCharacterByID(id)

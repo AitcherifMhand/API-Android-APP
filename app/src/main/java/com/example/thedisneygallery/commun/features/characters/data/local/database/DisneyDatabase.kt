@@ -6,11 +6,13 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.example.thedisneygallery.commun.features.characters.data.local.converters.StringListConverter
+import com.example.thedisneygallery.commun.features.characters.data.local.dao.DisneyCharacterDao
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 
 @Database(entities = [DisneyCharacter::class], version = 1, exportSchema = false)
 @TypeConverters(StringListConverter::class)
 abstract class DisneyDatabase : RoomDatabase() {
+    abstract fun getCharacterDao(): DisneyCharacterDao
 
     companion object {
         @Volatile
