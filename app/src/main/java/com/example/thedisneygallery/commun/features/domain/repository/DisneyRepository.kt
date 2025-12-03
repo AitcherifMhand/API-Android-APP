@@ -42,8 +42,3 @@ class DisneyRepository(private val apiService: DisneyAPIService) : CharactersRep
 ////    }
 //
 //    }
-//val db = Room.databaseBuilder(
-//    applicationContext,
-//    AppDataBase::class.java, "database-name"
-//).build()
-

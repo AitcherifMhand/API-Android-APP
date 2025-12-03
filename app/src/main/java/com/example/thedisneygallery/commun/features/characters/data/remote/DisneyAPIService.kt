@@ -34,20 +34,3 @@ object APIService {
         retrofit.create(DisneyAPIService::class.java)
     }
 }
-//@Dao
-//interface DisneyCharacterDAO{
-//    @Query("SELECT * FROM $Disney_Character")
-//    suspend fun getAllCharacters(): List<com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter>
-//
-//    @Query("SELECT * FROM $Disney_Character WHERE id = :id")
-//    suspend fun getCharacterByID(id: Int): com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
-//
-//    @Insert(onConflict = OnConflictStrategy.IGNORE)
-//    suspend fun insertCharacter(character: com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter)
-//    @Update
-//    suspend fun updateCharacter(character: com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter)
-//    @Delete
-//    suspend fun deleteCharacter(character: com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter)
-//    @Query("DELETE FROM $Disney_Character")
-//    fun deleteAll()
-//}
