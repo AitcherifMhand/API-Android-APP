@@ -1,4 +1,4 @@
-package com.example.thedisneygallery.commun.features.presentation.ui
+package com.example.thedisneygallery.commun.features.presentation.view
 
 import android.util.Log
 import androidx.compose.foundation.background

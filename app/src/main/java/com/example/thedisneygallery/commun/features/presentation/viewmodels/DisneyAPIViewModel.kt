@@ -1,16 +1,13 @@
 package com.example.thedisneygallery.commun.features.presentation.viewmodels
 
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.semantics.error
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
-import com.example.thedisneygallery.commun.features.presentation.ui.DisneyUIState
+import com.example.thedisneygallery.commun.features.presentation.view.DisneyUIState
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.net.UnknownHostException

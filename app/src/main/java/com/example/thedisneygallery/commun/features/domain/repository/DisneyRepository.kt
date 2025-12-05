@@ -39,18 +39,18 @@ class DisneyRepository(
         }
     }
 }
-//    override suspend fun getCharacterById(id: Int): Result<DisneyJSON> {
-////        return try {
-////            val response = apiService.getCharacterByID(id)
-////            Result.Success(response.data)
-////        } catch (e: Exception) {
-////            val appError = when (e) {
-////                is UnknownHostException -> AppError.NetworkError
-////                is IOException -> AppError.ServerError
-////                else -> AppError.ExternalServiceError
-////            }
-////            Result.Error(appError)
-////        }
-////    }
-//
+    override suspend fun getCharacterById(id: Int): Result<DisneyJSON> {
+//        return try {
+//            val response = apiService.getCharacterByID(id)
+//            Result.Success(response.data)
+//        } catch (e: Exception) {
+//            val appError = when (e) {
+//                is UnknownHostException -> AppError.NetworkError
+//                is IOException -> AppError.ServerError
+//                else -> AppError.ExternalServiceError
+//            }
+//            Result.Error(appError)
+//        }
 //    }
+
+    }

@@ -1,4 +1,4 @@
-package com.example.thedisneygallery.commun.features.presentation.ui
+package com.example.thedisneygallery.commun.features.presentation.view
 
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 

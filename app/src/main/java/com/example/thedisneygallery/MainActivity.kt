@@ -5,7 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import com.example.thedisneygallery.commun.features.presentation.ui.CharactersScreen
+import com.example.thedisneygallery.commun.features.presentation.view.CharactersScreen
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyViewModelFactory
 import com.example.thedisneygallery.ui.theme.TheDisneyGalleryTheme
