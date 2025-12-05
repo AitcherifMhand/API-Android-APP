@@ -72,28 +72,9 @@ fun CharacterCard(
                         maxLines = 2
                     )
                 }
-                favouriteBtn()
+                ButtonList()
             }
         }
     }
 }
 
-@Composable
-fun favouriteBtn(){
-    var clicked by remember { mutableStateOf(false) }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.tertiary)){
-    Button(onClick = { clicked = !clicked}) {
-        Text(text = if (clicked) " Unfavourite" else "Favourite")
-        Log.d("clicked it works ?", clicked.toString())
-    }
-
-}
-}
-
-@Composable
-fun CharacterDetailScreen(){
-    Text(text = "Character Detail Screen")
-}

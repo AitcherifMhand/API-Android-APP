@@ -39,7 +39,7 @@ class DisneyRepository(
         }
     }
 }
-    override suspend fun getCharacterById(id: Int): Result<DisneyJSON> {
+    //override suspend fun getCharacterById(id: Int): Result<DisneyJSON> {
 //        return try {
 //            val response = apiService.getCharacterByID(id)
 //            Result.Success(response.data)
@@ -53,4 +53,4 @@ class DisneyRepository(
 //        }
 //    }
 
-    }
+  //  }
