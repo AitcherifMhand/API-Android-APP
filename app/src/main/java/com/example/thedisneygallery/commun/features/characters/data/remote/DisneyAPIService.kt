@@ -1,6 +1,7 @@
 package com.example.thedisneygallery.commun.features.characters.data.remote
 
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
+import com.example.thedisneygallery.commun.features.domain.model.DisneyIDJSON
 import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -17,7 +18,7 @@ public interface DisneyAPIService {
     suspend fun getCharacterId(): Int
 
     @GET("character/{id}")
-    suspend fun getCharacterByID(@Path("id") id: Int): DisneyJSON
+    suspend fun getCharacterByID(@Path("id") id: Int): DisneyIDJSON
 }
 
 const val BASE_URL = "https://api.disneyapi.dev/"

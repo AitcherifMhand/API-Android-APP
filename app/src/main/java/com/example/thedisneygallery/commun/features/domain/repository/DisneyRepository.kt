@@ -6,6 +6,7 @@ import com.example.thedisneygallery.commun.features.characters.data.remote.Disne
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import android.util.Log
 import com.example.thedisneygallery.commun.features.characters.data.local.dao.DisneyCharacterDao
+import com.example.thedisneygallery.commun.features.domain.model.DisneyIDJSON
 import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import java.io.IOException
 import java.net.UnknownHostException
@@ -38,19 +39,15 @@ class DisneyRepository(
             }
         }
     }
-}
-    //override suspend fun getCharacterById(id: Int): Result<DisneyJSON> {
-//        return try {
-//            val response = apiService.getCharacterByID(id)
-//            Result.Success(response.data)
-//        } catch (e: Exception) {
-//            val appError = when (e) {
-//                is UnknownHostException -> AppError.NetworkError
-//                is IOException -> AppError.ServerError
-//                else -> AppError.ExternalServiceError
-//            }
-//            Result.Error(appError)
-//        }
-//    }
 
-  //  }
+    override suspend fun getCharacterById(id: Int): Result<DisneyCharacter> {
+        return try {
+            val response = apiService.getCharacterByID(id)
+            Result.success(response.data)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+
+    }
+
+}

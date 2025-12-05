@@ -1,5 +1,134 @@
 package com.example.thedisneygallery.commun.features.presentation.view
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
+import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
+import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 
-//@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CharacterDetailScreen(
+    characterId: Int,
+    viewModel: DisneyAPIViewModel,
+    onBackClick: () -> Unit
+) {
+    LaunchedEffect(characterId) {
+        viewModel.loadCharacterDetail(characterId)
+    }
+
+    val uiState by viewModel.detailUiState.collectAsState()
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Character Details") },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                }
+            )
+        }
+    ) { paddingValues ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+        ) {
+            when (val state = uiState) {
+                is DetailUiState.Loading -> {
+                    CircularProgressIndicator()
+                }
+
+                is DetailUiState.Error -> {
+                    Text(
+                        text = state.message,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+
+                is DetailUiState.Success -> {
+                    CharacterDetailContent(state.character)
+                }
+            }
+        }
+    }
+}
+
+
+@Composable
+fun CharacterDetailContent(character: DisneyCharacter) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
+        AsyncImage(
+            model = character.imageUrl,
+            contentDescription = character.name,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(300.dp)
+                .background(MaterialTheme.colorScheme.primary)
+        )
+
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = character.name,
+                style = MaterialTheme.typography.headlineLarge,
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            DetailSection("Films", character.films)
+            DetailSection("TV Shows", character.tvShows)
+            DetailSection("Video Games", character.videoGames)
+            DetailSection("Park Attractions", character.parkAttractions)
+        }
+        Spacer(modifier = Modifier.height(24.dp))
+
+        ButtonList()
+    }
+}
+
+@Composable
+fun DetailSection(title: String, items: List<String>) {
+    if (items.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Text(
+            text = items.joinToString(", "),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}

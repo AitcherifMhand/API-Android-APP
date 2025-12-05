@@ -5,5 +5,5 @@ import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 
 interface CharactersRepository {
     suspend fun getCharacters(): Result<List<DisneyCharacter>>
-    //suspend fun getCharacterById(id: Int): Result<DisneyJSON>
+    suspend fun getCharacterById(id: Int): Result<DisneyCharacter>
 }

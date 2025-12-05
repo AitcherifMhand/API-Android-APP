@@ -5,7 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
+import com.example.thedisneygallery.commun.features.domain.usecases.GetCharacterDetailsUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
+import com.example.thedisneygallery.commun.features.presentation.view.DetailUiState
 import com.example.thedisneygallery.commun.features.presentation.view.DisneyUIState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,7 +15,8 @@ import kotlinx.coroutines.launch
 import java.net.UnknownHostException
 
 class DisneyAPIViewModel(
-    private val getCharactersUseCase: GetCharactersUseCase
+    private val getCharactersUseCase: GetCharactersUseCase,
+    private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase
 ) : ViewModel() {
 
     private val _results = mutableStateOf<List<DisneyCharacter>>(listOf())
@@ -51,6 +54,23 @@ class DisneyAPIViewModel(
                         else -> "Une erreur est survenue: ${exception.message}"
                     }
                     _uiState.value = DisneyUIState.Error(message)
+                }
+            )
+        }
+    }
+    private val _detailUiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
+    val detailUiState = _detailUiState.asStateFlow()
+
+    fun loadCharacterDetail(id: Int) {
+        viewModelScope.launch {
+            _detailUiState.value = DetailUiState.Loading
+
+            getCharacterDetailsUseCase(id).fold(
+                onSuccess = { character ->
+                    _detailUiState.value = DetailUiState.Success(character)
+                },
+                onFailure = { e ->
+                    _detailUiState.value = DetailUiState.Error(e.message ?: "Unknown Error")
                 }
             )
         }

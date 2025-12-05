@@ -5,6 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.thedisneygallery.commun.features.presentation.view.CharacterDetailScreen
 import com.example.thedisneygallery.commun.features.presentation.view.CharactersScreen
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyViewModelFactory
@@ -20,9 +26,34 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+
             TheDisneyGalleryTheme {
-                CharactersScreen(viewModel = disneyViewModel)
-            }
+                val navController = rememberNavController()
+
+                NavHost(navController = navController, startDestination = "list") {
+
+                    composable("list") {
+                        CharactersScreen(
+                            viewModel = disneyViewModel,
+                            onCharacterClicked = { character ->
+                                navController.navigate("details/${character._id}")
+                            }
+                        )
+                    }
+
+                    composable(
+                        route = "details/{characterId}",
+                        arguments = listOf(navArgument("characterId") { type = NavType.IntType })
+                    ) { backStackEntry ->
+                        val characterId = backStackEntry.arguments?.getInt("characterId") ?: 0
+
+                        CharacterDetailScreen(
+                            characterId = characterId,
+                            viewModel = disneyViewModel,
+                            onBackClick = { navController.popBackStack() }
+                        )
+                    }
+                }            }
         }
     }
 }
