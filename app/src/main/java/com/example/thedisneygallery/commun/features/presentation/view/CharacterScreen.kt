@@ -39,6 +39,7 @@ fun CharactersScreen(
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     Scaffold { innerPadding ->
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -67,9 +68,11 @@ fun CharactersScreen(
                     } else {
                         if (isLandscape) {
                             LazyVerticalGrid(
+
                                 columns = GridCells.Fixed(2),
                                 contentPadding = PaddingValues(8.dp)
                             ) {
+
                                 items(state.characters) { character ->
                                     CharacterCard(
                                         character = character,
@@ -77,6 +80,7 @@ fun CharactersScreen(
                                     )
                                 }
                             }
+
                         } else {
                             LazyColumn(
                                 contentPadding = PaddingValues(8.dp)
@@ -89,6 +93,8 @@ fun CharactersScreen(
                                 }
                             }
                         }
+                        SelectMultiple()
+
                     }
                 }
             }
