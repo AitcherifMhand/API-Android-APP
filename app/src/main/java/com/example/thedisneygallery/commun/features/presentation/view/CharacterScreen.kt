@@ -14,10 +14,15 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FabPosition
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -27,6 +32,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
+import kotlinx.coroutines.selects.select
 
 @Composable
 fun CharactersScreen(
@@ -38,7 +44,8 @@ fun CharactersScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold { innerPadding ->
+    Scaffold (topBar = {SearchBar() }, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
+        innerPadding ->
 
         Box(
             modifier = Modifier
@@ -93,11 +100,27 @@ fun CharactersScreen(
                                 }
                             }
                         }
-                        SelectMultiple()
 
                     }
                 }
             }
         }
     }
+}
+@Composable
+fun SearchBar(){
+    TextField(
+        value = "",
+        onValueChange = {},
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Default.Search,
+                contentDescription = "Search Icon"
+            )
+        },
+        label = { Text("search") },
+        modifier = Modifier.padding(16.dp),
+        singleLine = true,
+        shape = MaterialTheme.shapes.medium
+    )
 }

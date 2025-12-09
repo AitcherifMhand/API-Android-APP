@@ -27,7 +27,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
 @Composable
 fun ActionList() {
-    Favourite()
+    FavouriteMulti()
     ExportToJSON()
 }
 
@@ -45,7 +45,7 @@ fun ExportToJSON() {
 }
 
 @Composable
-fun Favourite() {
+fun FavouriteMulti() {
 }
 
 @Composable
