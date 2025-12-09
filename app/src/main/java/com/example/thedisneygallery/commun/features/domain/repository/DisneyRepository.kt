@@ -49,5 +49,12 @@ class DisneyRepository(
         }
 
     }
+    suspend fun updateCharacter(character: DisneyCharacter) {
+        daoCharacter.updateCharacter(character)
+        Log.d("updatedCharacter", "updated successfully")
 
+    }
+//    suspend fun searchCharacter(text: String) {
+//        daoCharacter.searchCharacter(text)
+//    }
 }

@@ -26,4 +26,6 @@ interface DisneyCharacterDao{
     suspend fun deleteCharacter(character: DisneyCharacter)
     @Query("DELETE FROM Disney_Character")
     fun deleteAll()
+//    @Query("SELECT * FROM Disney_Character WHERE name LIKE '%'|| :text ||'%'")
+//    fun searchCharacter(text:String)
 }
