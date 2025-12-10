@@ -30,13 +30,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 import kotlinx.coroutines.selects.select
 
 @Composable
 fun CharactersScreen(
-    viewModel: DisneyAPIViewModel,
+    viewModel: DisneyAPIViewModel = viewModel(),
     onCharacterClicked: (DisneyCharacter) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()

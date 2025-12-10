@@ -114,6 +114,8 @@ fun CharacterDetailContent(character: DisneyCharacter) {
         Spacer(modifier = Modifier.height(24.dp))
 
         ButtonList()
+        moreInformation(character.name)
+        shareWithFriends("Did you know this disney character?")
     }
 }
 

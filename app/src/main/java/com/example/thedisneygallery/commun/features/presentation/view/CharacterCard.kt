@@ -72,7 +72,7 @@ fun CharacterCard(
                         maxLines = 2
                     )
                 }
-                ButtonList()
+
             }
         }
     }

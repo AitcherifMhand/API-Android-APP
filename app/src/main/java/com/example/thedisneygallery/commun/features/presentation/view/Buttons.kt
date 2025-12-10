@@ -1,6 +1,8 @@
 package com.example.thedisneygallery.commun.features.presentation.view
 
+import android.content.Intent
 import android.graphics.drawable.Icon
+import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -13,13 +15,17 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat.startActivity
+import androidx.room.util.query
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -33,13 +39,13 @@ fun ActionList() {
 
 @Composable
 fun ExportToJSON() {
-   Button(onClick = {
+    Button(onClick = {
 //        val moshiBuilder = Moshi.Builder()
 //            .add(KotlinJsonAdapterFactory())
 //            .build()
 //        val jsonAdapter = moshiBuilder.adapter(DisneyCharacter::class.java)
 //        jsonAdapter.toJson(character)
-          }) {
+    }) {
         Text(text = "Export to JSON")
     }
 }
@@ -49,12 +55,16 @@ fun FavouriteMulti() {
 }
 
 @Composable
-fun SelectMultiple(){
-    FloatingActionButton(onClick = {/*TODO*/},modifier = Modifier.offset(x = (-16).dp, y = (-24).dp)) {
+fun SelectMultiple() {
+    FloatingActionButton(
+        onClick = {/*TODO*/ },
+        modifier = Modifier.offset(x = (-16).dp, y = (-24).dp)
+    ) {
         Icon(imageVector = Icons.Default.CheckCircle, contentDescription = "Select")
     }
     ActionList()
 }
+
 @Composable
 fun ButtonList() {
     favouriteBtn()
@@ -82,7 +92,7 @@ fun favouriteBtn() {
 
 @Composable
 fun CopyandPaste() {
-    Button(onClick = { /*TODO*/ }){
+    Button(onClick = { /*TODO*/ }) {
         Text(text = "Copy and Paste")
     }
 }
@@ -100,29 +110,50 @@ fun DeleteCharacter() {
         Text(text = "Delete ")
     }
 }
+
 // Sorting composable
 @Composable
-fun sortCharacters(){
+fun sortCharacters() {
     Button(onClick = { /*TODO*/ }) {
         Text(text = "Sort Characters")
     }
 }
+
 // intents composables
 /*
 * Share with Friends through messages
  */
 @Composable
-fun shareWithFriends(){
-    Button(onClick = {}) {
+fun shareWithFriends(query: String) {
+    val context = LocalContext.current.applicationContext
+    Button(onClick = {
+        val sendIntent: Intent = Intent(Intent.ACTION_SEND)
+        val apps = Intent.createChooser(sendIntent,"Share The character with your friends")
+        try {
+            context.startActivity(apps)
+        }catch (e: Exception){
+            Log.d("ERROR", "no app found to share ${e.message}")
+        }
+    }) {
         Text(text = "Share with Friends")
     }
 }
+
 /* Search in Browser
 * */
 @Composable
-fun moreInformation(){
-    Button(onClick = { /*TODO*/ }) {
-        Text(text = "More Information")
+fun moreInformation(query: String) {
+    val context = LocalContext.current.applicationContext
+    Button(onClick = {
+        val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?q=${query}"))
+        webIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            context.startActivity(webIntent)
+        } catch (e: Exception) {
+            Log.d("ERROR", "page non ouverte ${e.message}")
+        }
+    }) {
+        Text(text = "More Information on the web")
     }
 
 }
