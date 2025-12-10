@@ -100,3 +100,29 @@ fun DeleteCharacter() {
         Text(text = "Delete ")
     }
 }
+// Sorting composable
+@Composable
+fun sortCharacters(){
+    Button(onClick = { /*TODO*/ }) {
+        Text(text = "Sort Characters")
+    }
+}
+// intents composables
+/*
+* Share with Friends through messages
+ */
+@Composable
+fun shareWithFriends(){
+    Button(onClick = {}) {
+        Text(text = "Share with Friends")
+    }
+}
+/* Search in Browser
+* */
+@Composable
+fun moreInformation(){
+    Button(onClick = { /*TODO*/ }) {
+        Text(text = "More Information")
+    }
+
+}
