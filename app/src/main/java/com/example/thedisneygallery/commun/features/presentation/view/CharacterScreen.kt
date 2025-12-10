@@ -45,9 +45,8 @@ fun CharactersScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (topBar = {SearchBar() }, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
+    Scaffold (topBar = {SearchBar()}, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
         innerPadding ->
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -56,7 +55,7 @@ fun CharactersScreen(
         ) {
             when (val state = uiState) {
                 is DisneyUIState.Loading -> {
-                    CircularProgressIndicator()
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.tertiary, strokeWidth = 4.dp)
                 }
 
                 is DisneyUIState.Error -> {

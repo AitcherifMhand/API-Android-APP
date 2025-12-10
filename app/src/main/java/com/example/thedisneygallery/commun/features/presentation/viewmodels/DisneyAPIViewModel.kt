@@ -29,15 +29,6 @@ class DisneyAPIViewModel(
         getResults()
     }
 
-    private val _GridMode = MutableStateFlow(false)
-    val GridMode = _GridMode.asStateFlow()
-
-    fun setGridMode(Grid: Boolean) {
-        _GridMode.value = Grid
-    }
-
-
-
     private fun getResults() {
         viewModelScope.launch {
             _uiState.value = DisneyUIState.Loading
