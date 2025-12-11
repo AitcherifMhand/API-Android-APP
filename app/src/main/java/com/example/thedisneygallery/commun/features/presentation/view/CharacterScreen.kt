@@ -41,11 +41,11 @@ fun CharactersScreen(
     onCharacterClicked: (DisneyCharacter) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
-
+    val searchQuery by viewModel.searchQuery.collectAsState()
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (topBar = {SearchBar()}, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
+    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)})}, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
         innerPadding ->
         Box(
             modifier = Modifier
@@ -108,7 +108,7 @@ fun CharactersScreen(
     }
 }
 @Composable
-fun SearchBar(){
+fun SearchBar(query : String, onQueryChanged : (String) -> Unit){
     TextField(
         value = "",
         onValueChange = {},

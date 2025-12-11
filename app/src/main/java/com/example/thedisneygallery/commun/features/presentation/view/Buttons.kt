@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat.startActivity
 import androidx.room.util.query
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
+import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
@@ -82,7 +83,9 @@ fun favouriteBtn() {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.tertiary)
     ) {
-        Button(onClick = { clicked = !clicked }) {
+        Button(onClick = {
+            clicked = !clicked
+        }) {
             Text(text = if (clicked) " Unfavourite" else "Favourite")
             Log.d("clicked it works ?", clicked.toString())
         }

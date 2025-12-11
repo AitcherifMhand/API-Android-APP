@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharacterDetailsUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
+import com.example.thedisneygallery.commun.features.domain.usecases.searchCharacterUseCase
 import com.example.thedisneygallery.commun.features.presentation.view.DetailUiState
 import com.example.thedisneygallery.commun.features.presentation.view.DisneyUIState
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +17,8 @@ import java.net.UnknownHostException
 
 class DisneyAPIViewModel(
     private val getCharactersUseCase: GetCharactersUseCase,
-    private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase
+    private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase,
+    private val searchCharacterUseCase: searchCharacterUseCase
 ) : ViewModel() {
 
     private val _results = mutableStateOf<List<DisneyCharacter>>(listOf())
@@ -25,6 +27,9 @@ class DisneyAPIViewModel(
     var errMessage = mutableStateOf("")
     private val _uiState = MutableStateFlow<DisneyUIState>(DisneyUIState.Loading)
     val uiState = _uiState.asStateFlow()
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery = _searchQuery.asStateFlow()
+
     init {
         getResults()
     }
@@ -47,6 +52,23 @@ class DisneyAPIViewModel(
                     _uiState.value = DisneyUIState.Error(message)
                 }
             )
+        }
+    }
+    fun onSearchQueryChanged(query: String) {
+        _searchQuery.value = query
+        viewModelScope.launch() {
+            if (query.isEmpty()) {
+                getResults()
+            } else {
+                searchCharacterUseCase(query).fold(
+                    onSuccess = { characters ->
+                        _uiState.value = DisneyUIState.Success(characters)
+                    },
+                    onFailure = { exception ->
+                        DisneyUIState.Error(exception.message ?: "Unknown Error")
+                    }
+                )
+            }
         }
     }
     private val _detailUiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)

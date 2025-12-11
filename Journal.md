@@ -45,6 +45,7 @@ Analyse des stacktraces et aide à structurer le Repository.
 
   * Compréhension de l’erreur *Argument type mismatch* dans Jetpack Compose
   * Diagnostic des erreurs `JsonDataException`
+  * Corriger les intents qui se planter
 
 
 
