@@ -57,6 +57,7 @@ class DisneyAPIViewModel(
     fun onSearchQueryChanged(query: String) {
         _searchQuery.value = query
         viewModelScope.launch() {
+            _uiState.value = DisneyUIState.Loading
             if (query.isEmpty()) {
                 getResults()
             } else {
@@ -65,7 +66,7 @@ class DisneyAPIViewModel(
                         _uiState.value = DisneyUIState.Success(characters)
                     },
                     onFailure = { exception ->
-                        DisneyUIState.Error(exception.message ?: "Unknown Error")
+                        _uiState.value =DisneyUIState.Error(exception.message ?: "Unknown Error")
                     }
                 )
             }

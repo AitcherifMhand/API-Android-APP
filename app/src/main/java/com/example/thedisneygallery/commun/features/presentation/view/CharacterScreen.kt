@@ -107,11 +107,12 @@ fun CharactersScreen(
         }
     }
 }
+
 @Composable
-fun SearchBar(query : String, onQueryChanged : (String) -> Unit){
+fun SearchBar(query: String, onQueryChanged: (String) -> Unit) {
     TextField(
-        value = "",
-        onValueChange = {},
+        value = query,
+        onValueChange = onQueryChanged,
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Search,
