@@ -52,7 +52,7 @@ class DisneyRepository(
 
     override suspend fun updateCharacter(character: DisneyCharacter,favourite: Boolean): Result<List<DisneyCharacter>> {
         return try {
-            daoCharacter.updateCharacter(character)
+            daoCharacter.updateCharacterFavourite(character._id,favourite)
             Log.d("updatedCharacter", "updated successfully")
             val response = apiService.getAllCharacters()
             Result.success(response.data)

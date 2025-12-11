@@ -20,5 +20,8 @@ data class DisneyCharacter(
     val shortFilms: List<String>,
     val tvShows: List<String>,
     val url: String,
-    val videoGames: List<String>
+    val videoGames: List<String>,
+    @ColumnInfo(name = "favourite")
+    var favourite: Boolean=false
+
 )

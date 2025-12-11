@@ -83,7 +83,8 @@ fun CharactersScreen(
                                 items(state.characters) { character ->
                                     CharacterCard(
                                         character = character,
-                                        onClick = onCharacterClicked
+                                        onClick = { character -> viewModel.selectCharacter(character)
+                                            onCharacterClicked(character)}
                                     )
                                 }
                             }
@@ -95,7 +96,8 @@ fun CharactersScreen(
                                 items(state.characters) { character ->
                                     CharacterCard(
                                         character = character,
-                                        onClick = onCharacterClicked
+                                        onClick = { character -> viewModel.selectCharacter(character)
+                                            onCharacterClicked(character)}
                                     )
                                 }
                             }
