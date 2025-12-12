@@ -21,13 +21,15 @@ interface DisneyCharacterDao{
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertCharacter(character: DisneyCharacter)
     @Update
-    suspend fun updateCharacter(character:DisneyCharacter)
+    suspend fun updateCharacter(character: DisneyCharacter)
+    @Query("UPDATE Disney_Character SET favourite = :favourite WHERE _id = :id")
+    suspend fun updateCharacterFavourite(id: Int,favourite: Boolean)
     @Delete
     suspend fun deleteCharacter(character: DisneyCharacter)
     @Query("DELETE FROM Disney_Character")
     fun deleteAll()
-//    @Query("SELECT * FROM Disney_Character WHERE name LIKE '%'|| :text ||'%'")
-//    fun searchCharacter(text:String)
+    @Query("SELECT * FROM Disney_Character WHERE name LIKE '%'|| :text ||'%'")
+    suspend fun searchCharacter(text:String): List<DisneyCharacter>
     /*
     * Querie SQL pour les tris
     * */

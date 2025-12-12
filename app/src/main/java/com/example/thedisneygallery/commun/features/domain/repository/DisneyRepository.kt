@@ -25,7 +25,6 @@ class DisneyRepository(
             val response = apiService.getAllCharacters()
             val remoteCharacters = response.data
             daoCharacter.insertAllCharacters(remoteCharacters)
-            val localCharacters = daoCharacter.getAllCharacters()
             Log.d("Response", response.toString())
             Result.success(response.data)
         } catch (e: Exception) {
@@ -49,12 +48,25 @@ class DisneyRepository(
         }
 
     }
-    suspend fun updateCharacter(character: DisneyCharacter) {
-        daoCharacter.updateCharacter(character)
-        Log.d("updatedCharacter", "updated successfully")
 
+
+    override suspend fun updateCharacter(character: DisneyCharacter,favourite: Boolean): Result<List<DisneyCharacter>> {
+        return try {
+            daoCharacter.updateCharacterFavourite(character._id,favourite)
+            Log.d("updatedCharacter", "updated successfully")
+            val response = apiService.getAllCharacters()
+            Result.success(response.data)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
-//    suspend fun searchCharacter(text: String) {
-//        daoCharacter.searchCharacter(text)
-//    }
+   override suspend fun searchCharacter(query: String): Result<List<DisneyCharacter>> {
+       return try {
+           val result = daoCharacter.searchCharacter(query)
+           Log.d("updatedCharacter", "updated successfully")
+           Result.success(result)
+       }catch (e: Exception) {
+           Result.failure(e)
+       }
+   }
 }

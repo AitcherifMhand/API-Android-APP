@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat.startActivity
 import androidx.room.util.query
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
+import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
@@ -66,8 +67,8 @@ fun SelectMultiple() {
 }
 
 @Composable
-fun ButtonList() {
-    favouriteBtn()
+fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit) {
+    favouriteBtn(favourite = character.favourite, onClick = {onFavoriteClick(character)})
     CopyandPaste()
     CharacterDetailScreen()
     DeleteCharacter()
@@ -75,16 +76,15 @@ fun ButtonList() {
 }
 
 @Composable
-fun favouriteBtn() {
-    var clicked by remember { mutableStateOf(false) }
+fun favouriteBtn(favourite: Boolean, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.tertiary)
     ) {
-        Button(onClick = { clicked = !clicked }) {
-            Text(text = if (clicked) " Unfavourite" else "Favourite")
-            Log.d("clicked it works ?", clicked.toString())
+        Button(onClick = onClick) {
+            Text(text = if (favourite) " Unfavourite" else "Favourite")
+            Log.d("clicked it works ", "succesful favourite update")
         }
 
     }

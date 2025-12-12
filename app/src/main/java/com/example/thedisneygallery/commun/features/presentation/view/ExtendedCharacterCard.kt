@@ -34,16 +34,11 @@ import com.example.thedisneygallery.commun.features.presentation.viewmodels.Disn
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterDetailScreen(
-    characterId: Int,
     viewModel: DisneyAPIViewModel,
     onBackClick: () -> Unit
 ) {
-    LaunchedEffect(characterId) {
-        viewModel.loadCharacterDetail(characterId)
-    }
 
     val uiState by viewModel.detailUiState.collectAsState()
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -74,7 +69,7 @@ fun CharacterDetailScreen(
                 }
 
                 is DetailUiState.Success -> {
-                    CharacterDetailContent(state.character)
+                    CharacterDetailContent(state.character,viewModel)
                 }
             }
         }
@@ -83,7 +78,7 @@ fun CharacterDetailScreen(
 
 
 @Composable
-fun CharacterDetailContent(character: DisneyCharacter) {
+fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewModel) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -113,7 +108,11 @@ fun CharacterDetailContent(character: DisneyCharacter) {
         }
         Spacer(modifier = Modifier.height(24.dp))
 
-        ButtonList()
+        ButtonList(
+            character = character,
+            onFavoriteClick = { character ->
+                viewModel.favourite(character)
+            })
         moreInformation(character.name)
         shareWithFriends("Did you know this disney character?")
     }

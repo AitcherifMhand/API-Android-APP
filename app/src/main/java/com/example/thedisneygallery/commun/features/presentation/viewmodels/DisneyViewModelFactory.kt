@@ -8,6 +8,8 @@ import com.example.thedisneygallery.commun.features.characters.data.remote.APISe
 import com.example.thedisneygallery.commun.features.domain.repository.DisneyRepository
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharacterDetailsUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
+import com.example.thedisneygallery.commun.features.domain.usecases.searchCharacterUseCase
+import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 
 
 class DisneyViewModelFactory(private  val applicationContext: Context) : ViewModelProvider.Factory {
@@ -19,9 +21,11 @@ class DisneyViewModelFactory(private  val applicationContext: Context) : ViewMod
             val repositoryImpl = DisneyRepository(apiService, daoCharacter)
 
             val useCase = GetCharactersUseCase(repositoryImpl)
-            val DetailUseCase = GetCharacterDetailsUseCase(repositoryImpl)
+            val detailUseCase = GetCharacterDetailsUseCase(repositoryImpl)
+            val updateCharacterUseCase = updateCharacterUseCase(repositoryImpl)
+            val searchCharacterUseCase = searchCharacterUseCase(repositoryImpl)
             @Suppress("UNCHECKED_CAST")
-            return DisneyAPIViewModel(useCase,DetailUseCase) as T
+            return DisneyAPIViewModel(useCase,detailUseCase, searchCharacterUseCase,updateCharacterUseCase) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }

@@ -44,11 +44,8 @@ class MainActivity : ComponentActivity() {
                     composable(
                         route = "details/{characterId}",
                         arguments = listOf(navArgument("characterId") { type = NavType.IntType })
-                    ) { backStackEntry ->
-                        val characterId = backStackEntry.arguments?.getInt("characterId") ?: 0
-
+                    ) {
                         CharacterDetailScreen(
-                            characterId = characterId,
                             viewModel = disneyViewModel,
                             onBackClick = { navController.popBackStack() }
                         )

@@ -41,13 +41,12 @@ fun CharactersScreen(
     onCharacterClicked: (DisneyCharacter) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
-
+    val searchQuery by viewModel.searchQuery.collectAsState()
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (topBar = {SearchBar() }, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
+    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)})}, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
         innerPadding ->
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -56,7 +55,7 @@ fun CharactersScreen(
         ) {
             when (val state = uiState) {
                 is DisneyUIState.Loading -> {
-                    CircularProgressIndicator()
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.tertiary, strokeWidth = 4.dp)
                 }
 
                 is DisneyUIState.Error -> {
@@ -84,7 +83,8 @@ fun CharactersScreen(
                                 items(state.characters) { character ->
                                     CharacterCard(
                                         character = character,
-                                        onClick = onCharacterClicked
+                                        onClick = { character -> viewModel.selectCharacter(character)
+                                            onCharacterClicked(character)}
                                     )
                                 }
                             }
@@ -96,7 +96,8 @@ fun CharactersScreen(
                                 items(state.characters) { character ->
                                     CharacterCard(
                                         character = character,
-                                        onClick = onCharacterClicked
+                                        onClick = { character -> viewModel.selectCharacter(character)
+                                            onCharacterClicked(character)}
                                     )
                                 }
                             }
@@ -108,11 +109,12 @@ fun CharactersScreen(
         }
     }
 }
+
 @Composable
-fun SearchBar(){
+fun SearchBar(query: String, onQueryChanged: (String) -> Unit) {
     TextField(
-        value = "",
-        onValueChange = {},
+        value = query,
+        onValueChange = onQueryChanged,
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Search,

@@ -38,13 +38,15 @@ Implémentation du pattern **Repository** afin de respecter les consignes MVVM +
 
 **Pourquoi :**
 Analyse des stacktraces et aide à structurer le Repository.
-
+Deboggage
 **Pour quelle partie :**
 
 * **Debug** :
 
   * Compréhension de l’erreur *Argument type mismatch* dans Jetpack Compose
   * Diagnostic des erreurs `JsonDataException`
+  * Corriger les intents qui se planter
+  * corriger une error avec le search par rapport au DAO
 
 
 

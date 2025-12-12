@@ -1,5 +1,6 @@
 package com.example.thedisneygallery.commun.features.presentation.viewmodels
 
+import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
@@ -7,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharacterDetailsUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
+import com.example.thedisneygallery.commun.features.domain.usecases.searchCharacterUseCase
+import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 import com.example.thedisneygallery.commun.features.presentation.view.DetailUiState
 import com.example.thedisneygallery.commun.features.presentation.view.DisneyUIState
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +19,9 @@ import java.net.UnknownHostException
 
 class DisneyAPIViewModel(
     private val getCharactersUseCase: GetCharactersUseCase,
-    private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase
+    private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase,
+    private val searchCharacterUseCase: searchCharacterUseCase,
+    private val updateCharacterUseCase: updateCharacterUseCase
 ) : ViewModel() {
 
     private val _results = mutableStateOf<List<DisneyCharacter>>(listOf())
@@ -25,18 +30,12 @@ class DisneyAPIViewModel(
     var errMessage = mutableStateOf("")
     private val _uiState = MutableStateFlow<DisneyUIState>(DisneyUIState.Loading)
     val uiState = _uiState.asStateFlow()
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery = _searchQuery.asStateFlow()
+
     init {
         getResults()
     }
-
-    private val _GridMode = MutableStateFlow(false)
-    val GridMode = _GridMode.asStateFlow()
-
-    fun setGridMode(Grid: Boolean) {
-        _GridMode.value = Grid
-    }
-
-
 
     private fun getResults() {
         viewModelScope.launch {
@@ -58,6 +57,24 @@ class DisneyAPIViewModel(
             )
         }
     }
+    fun onSearchQueryChanged(query: String) {
+        _searchQuery.value = query
+        viewModelScope.launch() {
+            _uiState.value = DisneyUIState.Loading
+            if (query.isEmpty()) {
+                getResults()
+            } else {
+                searchCharacterUseCase(query).fold(
+                    onSuccess = { characters ->
+                        _uiState.value = DisneyUIState.Success(characters)
+                    },
+                    onFailure = { exception ->
+                        _uiState.value =DisneyUIState.Error(exception.message ?: "Unknown Error")
+                    }
+                )
+            }
+        }
+    }
     private val _detailUiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val detailUiState = _detailUiState.asStateFlow()
 
@@ -74,5 +91,30 @@ class DisneyAPIViewModel(
                 }
             )
         }
+    }
+    fun favourite(character: DisneyCharacter) {
+        viewModelScope.launch {
+            val newFavoriteStatus = !character.favourite
+            updateCharacterUseCase(character, newFavoriteStatus).fold(
+                onSuccess = { _ ->
+                    val currentDetailState = _detailUiState.value
+                    if (currentDetailState is DetailUiState.Success && currentDetailState.character._id == character._id) {
+                        _detailUiState.value = DetailUiState.Success(
+                            currentDetailState.character.copy(favourite = newFavoriteStatus)
+                        )
+                    }
+                    val currentList = _results.value.map {
+                        if (it._id == character._id) it.copy(favourite = newFavoriteStatus) else it
+                    }
+                    _results.value = currentList
+                },
+                onFailure = { e ->
+                    Log.e("Favourite update Error", "database update failure")
+                }
+            )
+        }
+    }
+    fun selectCharacter(character: DisneyCharacter) {
+        _detailUiState.value = DetailUiState.Success(character)
     }
 }

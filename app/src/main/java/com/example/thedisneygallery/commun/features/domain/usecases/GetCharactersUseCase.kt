@@ -15,3 +15,14 @@ class GetCharacterDetailsUseCase(private val repository: CharactersRepository) {
         return repository.getCharacterById(id)
     }
 }
+
+class updateCharacterUseCase(private val repository: CharactersRepository){
+    suspend operator fun invoke(character: DisneyCharacter,favourite: Boolean):Result<List<DisneyCharacter>>{
+        return repository.updateCharacter(character,favourite)
+    }
+}
+class searchCharacterUseCase(private val repository: CharactersRepository){
+    suspend operator fun invoke(character: String):Result<List<DisneyCharacter>> {
+        return repository.searchCharacter(character)
+    }
+}
