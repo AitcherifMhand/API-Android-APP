@@ -114,7 +114,7 @@ fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewM
                 viewModel.favourite(character)
             })
         moreInformation(character.name)
-        shareWithFriends("Did you know this disney character?")
+        shareWithFriends("https://api.disneyapi.dev/character/"+character._id)
     }
 }
 

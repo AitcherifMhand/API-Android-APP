@@ -125,9 +125,12 @@ fun sortCharacters() {
  */
 @Composable
 fun shareWithFriends(query: String) {
-    val context = LocalContext.current.applicationContext
+    val context = LocalContext.current
     Button(onClick = {
-        val sendIntent: Intent = Intent(Intent.ACTION_SEND)
+        val sendIntent: Intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, query)
+        }
         val apps = Intent.createChooser(sendIntent,"Share The character with your friends")
         try {
             context.startActivity(apps)
