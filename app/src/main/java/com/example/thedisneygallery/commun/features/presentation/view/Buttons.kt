@@ -33,20 +33,14 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
 
 @Composable
-fun ActionList() {
+fun ActionList(onExportJsonClick: () -> Unit) {
     FavouriteMulti()
-    ExportToJSON()
+    ExportToJSON(onExportJsonClick)
 }
 
 @Composable
-fun ExportToJSON() {
-    Button(onClick = {
-//        val moshiBuilder = Moshi.Builder()
-//            .add(KotlinJsonAdapterFactory())
-//            .build()
-//        val jsonAdapter = moshiBuilder.adapter(DisneyCharacter::class.java)
-//        jsonAdapter.toJson(character)
-    }) {
+fun ExportToJSON(onExportClick: () -> Unit) {
+    Button(onClick = onExportClick) {
         Text(text = "Export to JSON")
     }
 }
@@ -63,16 +57,16 @@ fun SelectMultiple() {
     ) {
         Icon(imageVector = Icons.Default.CheckCircle, contentDescription = "Select")
     }
-    ActionList()
+    //ActionList()
 }
 
 @Composable
-fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit) {
+fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onExportJsonClick: () -> Unit) {
     favouriteBtn(favourite = character.favourite, onClick = {onFavoriteClick(character)})
     CopyandPaste()
     CharacterDetailScreen()
     DeleteCharacter()
-    ExportToJSON()
+    ExportToJSON(onExportJsonClick)
 }
 
 @Composable

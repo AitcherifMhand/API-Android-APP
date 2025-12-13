@@ -1,5 +1,6 @@
 package com.example.thedisneygallery.commun.features.presentation.viewmodels
 
+import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
@@ -12,6 +13,9 @@ import com.example.thedisneygallery.commun.features.domain.usecases.searchCharac
 import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 import com.example.thedisneygallery.commun.features.presentation.view.DetailUiState
 import com.example.thedisneygallery.commun.features.presentation.view.DisneyUIState
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.Types
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -116,5 +120,31 @@ class DisneyAPIViewModel(
     }
     fun selectCharacter(character: DisneyCharacter) {
         _detailUiState.value = DetailUiState.Success(character)
+    }
+    fun exportDatabaseToJson(context: Context) {
+        viewModelScope.launch() {
+            val result = getCharactersUseCase()
+            result.onSuccess { charactersList ->
+                try {
+                    val moshi = Moshi.Builder()
+                        .add(KotlinJsonAdapterFactory())
+                        .build()
+
+                    val listType = Types.newParameterizedType(List::class.java, DisneyCharacter::class.java)
+                    val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
+                    val jsonString = adapter.toJson(charactersList)
+                    val fileName = "disney_characters.json"
+
+                    context.openFileOutput(fileName, Context.MODE_PRIVATE).use { output ->
+                        output.write(jsonString.toByteArray())
+                    }
+                    Log.d("ExportJSON", "Succès ! Fichier sauvegardé ici : ${context.filesDir}/$fileName")
+                } catch (e: Exception) {
+                    Log.e("ExportJSON", "Erreur lors de l'export", e)
+                }
+            }.onFailure { e ->
+                Log.e("ExportJSON", "Impossible de récupérer les données", e)
+            }
+        }
     }
 }

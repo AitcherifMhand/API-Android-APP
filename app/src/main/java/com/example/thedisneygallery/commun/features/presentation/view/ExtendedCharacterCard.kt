@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
@@ -79,6 +80,7 @@ fun CharacterDetailScreen(
 
 @Composable
 fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewModel) {
+    val context = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -111,7 +113,9 @@ fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewM
         ButtonList(
             character = character,
             onFavoriteClick = { character ->
-                viewModel.favourite(character)
+                viewModel.favourite(character)},
+                onExportJsonClick = {
+                    viewModel.exportDatabaseToJson(context)
             })
         moreInformation(character.name)
         shareWithFriends("https://api.disneyapi.dev/character/"+character._id)

@@ -45,7 +45,7 @@ fun CharactersScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)})}, floatingActionButton = {ActionList()}, floatingActionButtonPosition = FabPosition.End) {
+    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)})}, floatingActionButton = {/*ActionList()*/}, floatingActionButtonPosition = FabPosition.End) {
         innerPadding ->
         Box(
             modifier = Modifier
