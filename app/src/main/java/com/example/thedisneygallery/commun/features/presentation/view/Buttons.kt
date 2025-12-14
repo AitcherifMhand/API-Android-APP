@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,11 +62,11 @@ fun SelectMultiple() {
 }
 
 @Composable
-fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onExportJsonClick: () -> Unit) {
+fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onExportJsonClick: () -> Unit,onDeleteClick: (DisneyCharacter) -> Unit) {
     favouriteBtn(favourite = character.favourite, onClick = {onFavoriteClick(character)})
     CopyandPaste()
     CharacterDetailScreen()
-    DeleteCharacter()
+    DeleteCharacter(onClick = { onDeleteClick(character) })
     ExportToJSON(onExportJsonClick)
 }
 
@@ -99,9 +100,12 @@ fun CharacterDetailScreen() {
 }
 
 @Composable
-fun DeleteCharacter() {
-    Button(onClick = { /*TODO*/ }) {
-        Text(text = "Delete ")
+fun DeleteCharacter(onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+    ) {
+        Text(text = "Delete")
     }
 }
 

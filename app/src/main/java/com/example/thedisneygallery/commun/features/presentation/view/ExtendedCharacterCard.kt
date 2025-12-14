@@ -70,7 +70,7 @@ fun CharacterDetailScreen(
                 }
 
                 is DetailUiState.Success -> {
-                    CharacterDetailContent(state.character,viewModel)
+                    CharacterDetailContent(state.character,viewModel,onBackClick = onBackClick)
                 }
             }
         }
@@ -79,7 +79,7 @@ fun CharacterDetailScreen(
 
 
 @Composable
-fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewModel) {
+fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewModel,onBackClick: () -> Unit) {
     val context = LocalContext.current
     Column(
         modifier = Modifier
@@ -116,6 +116,10 @@ fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewM
                 viewModel.favourite(character)},
                 onExportJsonClick = {
                     viewModel.exportDatabaseToJson(context)
+                    },
+            onDeleteClick = { char ->
+                viewModel.deleteCharacter(char)
+                onBackClick()
             })
         moreInformation(character.name)
         shareWithFriends("https://api.disneyapi.dev/character/"+character._id)

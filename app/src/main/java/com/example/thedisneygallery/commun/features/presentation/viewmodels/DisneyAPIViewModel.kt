@@ -147,4 +147,13 @@ class DisneyAPIViewModel(
             }
         }
     }
+    fun deleteCharacter(character: DisneyCharacter) {
+        viewModelScope.launch {
+            val currentState = _uiState.value
+            if (currentState is DisneyUIState.Success) {
+                val updatedList = currentState.characters.filter { it._id != character._id }
+                _uiState.value = DisneyUIState.Success(updatedList)
+            }
+        }
+    }
 }
