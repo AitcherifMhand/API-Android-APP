@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,24 +26,35 @@ import coil.compose.AsyncImage
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.databinding.DataBindingUtil.setContentView
 
 @Composable
 fun CharacterCard(
     character: DisneyCharacter,
     modifier: Modifier = Modifier,
+    onCheckedChange: ((Boolean) -> Unit)? = null,
     onClick: (DisneyCharacter) -> Unit
 ) {
+    var isChecked by remember { mutableStateOf(false) }
     Card(
         modifier = modifier
             .padding(8.dp)
             .fillMaxWidth()
             .clickable { onClick(character) },
     ) {
+
         Row(
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth()
         ) {
+            Checkbox(
+                checked = isChecked,
+                onCheckedChange = { newStatus ->
+                    isChecked = newStatus
+                    onCheckedChange?.invoke(newStatus)
+                }
+            )
             AsyncImage(
                 model = character.imageUrl,
                 contentDescription = character.name,
@@ -53,6 +65,7 @@ fun CharacterCard(
             )
             Spacer(modifier = Modifier.width(16.dp))
             Column {
+
                 Text(
                     text = character.name,
                     style = MaterialTheme.typography.titleMedium,
