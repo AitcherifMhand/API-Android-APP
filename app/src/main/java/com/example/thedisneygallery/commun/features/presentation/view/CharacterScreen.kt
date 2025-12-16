@@ -84,7 +84,13 @@ fun CharactersScreen(
                                     CharacterCard(
                                         character = character,
                                         onClick = { character -> viewModel.selectCharacter(character)
-                                            onCharacterClicked(character)}
+                                            onCharacterClicked(character)},
+                                        onFavoriteClick = { char ->
+                                            viewModel.favourite(char)
+                                        },
+                                        onDeleteClick = { char ->
+                                            viewModel.deleteCharacter(char)
+                                        }
                                     )
                                 }
                             }
@@ -97,7 +103,13 @@ fun CharactersScreen(
                                     CharacterCard(
                                         character = character,
                                         onClick = { character -> viewModel.selectCharacter(character)
-                                            onCharacterClicked(character)}
+                                            onCharacterClicked(character)},
+                                        onFavoriteClick = { char ->
+                                            viewModel.favourite(char)
+                                        },
+                                        onDeleteClick = { char ->
+                                            viewModel.deleteCharacter(char)
+                                        }
                                     )
                                 }
                             }
