@@ -5,10 +5,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -16,6 +19,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
@@ -45,7 +49,7 @@ fun CharactersScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)})}, floatingActionButton = {/*ActionList()*/}, floatingActionButtonPosition = FabPosition.End) {
+    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)},onSortClick = { viewModel.sortCharactersAZ() })}, floatingActionButton = {/*ActionList()*/}, floatingActionButtonPosition = FabPosition.End) {
         innerPadding ->
         Box(
             modifier = Modifier
@@ -123,19 +127,35 @@ fun CharactersScreen(
 }
 
 @Composable
-fun SearchBar(query: String, onQueryChanged: (String) -> Unit) {
-    TextField(
-        value = query,
-        onValueChange = onQueryChanged,
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = "Search Icon"
-            )
-        },
-        label = { Text("search") },
-        modifier = Modifier.padding(16.dp),
-        singleLine = true,
-        shape = MaterialTheme.shapes.medium
-    )
+fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TextField(
+            value = query,
+            onValueChange = onQueryChanged,
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = "Search Icon"
+                )
+            },
+            label = { Text("search") },
+            modifier = Modifier.padding(16.dp),
+            singleLine = true,
+            shape = MaterialTheme.shapes.medium
+        )
+        Button(
+            onClick = onSortClick,
+            contentPadding = PaddingValues(0.dp),
+            modifier = Modifier.width(50.dp).height(56.dp),
+            shape = MaterialTheme.shapes.medium
+        ) {
+            Text("A-Z")
+
+        }
+    }
 }
