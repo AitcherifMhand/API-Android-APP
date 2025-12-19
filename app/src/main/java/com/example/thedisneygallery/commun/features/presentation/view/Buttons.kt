@@ -157,3 +157,36 @@ fun moreInformation(query: String) {
     }
 
 }
+@Composable
+fun filteringDropdownMenu() {
+    var expanded by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .padding(16.dp)
+    ) {
+        IconButton(onClick = { expanded = !expanded }) {
+            Icon(Icons.Default.MoreVert, contentDescription = "Filter by")
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DropdownMenuItem(
+                text = { Text("Name") },
+                onClick = { /* */ }
+            )
+            DropdownMenuItem(
+                text = { Text("Movies") },
+                onClick = { /* */ }
+            )
+            DropdownMenuItem(
+                text = { Text("Games") },
+                onClick = { /* */ }
+            )
+            DropdownMenuItem(
+                text = { Text("Parks") },
+                onClick = { /**/ }
+            )
+        }
+    }
+}
