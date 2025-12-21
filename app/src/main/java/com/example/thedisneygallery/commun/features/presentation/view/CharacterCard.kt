@@ -35,6 +35,39 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.databinding.DataBindingUtil.setContentView
 
+
+@Composable
+fun favouritesCharacterCard(    character: DisneyCharacter,
+                                modifier: Modifier = Modifier){
+    Card() {
+        Row(
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth()
+        ) {
+
+            AsyncImage(
+                model = character.imageUrl,
+                contentDescription = character.name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(80.dp)
+                    .background(color = MaterialTheme.colorScheme.primary)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Column {
+
+                Text(
+                    text = character.name,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Icon(imageVector = Icons.Default.Favorite,
+                    contentDescription = "favorite")
+
+            }
+        }
+    }
+    }
 @Composable
 fun CharacterCard(
     character: DisneyCharacter,
