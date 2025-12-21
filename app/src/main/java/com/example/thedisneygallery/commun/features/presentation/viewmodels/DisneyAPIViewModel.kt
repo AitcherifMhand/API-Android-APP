@@ -156,4 +156,11 @@ class DisneyAPIViewModel(
             }
         }
     }
+    fun sortCharactersAZ() {
+        val currentState = _uiState.value
+        if (currentState is DisneyUIState.Success) {
+            val sortedList = currentState.characters.sortedBy { it.name }
+            _uiState.value = DisneyUIState.Success(sortedList)
+        }
+    }
 }
