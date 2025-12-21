@@ -1,6 +1,8 @@
 package com.example.thedisneygallery.commun.features.presentation.viewmodels
 
 import android.content.Context
+import android.media.MediaScannerConnection
+import android.os.Environment
 import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
@@ -19,6 +21,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.File
 import java.net.UnknownHostException
 
 class DisneyAPIViewModel(
@@ -130,16 +133,18 @@ class DisneyAPIViewModel(
                         .add(KotlinJsonAdapterFactory())
                         .build()
 
-                    val listType = Types.newParameterizedType(List::class.java, DisneyCharacter::class.java)
+                    val listType =
+                        Types.newParameterizedType(List::class.java, DisneyCharacter::class.java)
                     val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
                     val jsonString = adapter.toJson(charactersList)
-                    val fileName = "disney_characters.json"
+                    val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                    val file = File(downloadsDir, "disney_characters.json")
 
-                    context.openFileOutput(fileName, Context.MODE_PRIVATE).use { output ->
-                        output.write(jsonString.toByteArray())
-                    }
-                    Log.d("ExportJSON", "Succès ! Fichier sauvegardé ici : ${context.filesDir}/$fileName")
-                } catch (e: Exception) {
+                    file.writeText(jsonString)
+
+                    MediaScannerConnection.scanFile(context, arrayOf(file.absolutePath), null, null)
+                    Log.d("ExportJSON", "Success! Saved to: ${file.absolutePath}")
+                }catch (e: Exception) {
                     Log.e("ExportJSON", "Erreur lors de l'export", e)
                 }
             }.onFailure { e ->
