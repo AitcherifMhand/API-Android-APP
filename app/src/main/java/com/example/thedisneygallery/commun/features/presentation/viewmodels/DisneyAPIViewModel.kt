@@ -64,6 +64,7 @@ class DisneyAPIViewModel(
             )
         }
     }
+
     fun onSearchQueryChanged(query: String) {
         _searchQuery.value = query
         viewModelScope.launch() {
@@ -76,12 +77,13 @@ class DisneyAPIViewModel(
                         _uiState.value = DisneyUIState.Success(characters)
                     },
                     onFailure = { exception ->
-                        _uiState.value =DisneyUIState.Error(exception.message ?: "Unknown Error")
+                        _uiState.value = DisneyUIState.Error(exception.message ?: "Unknown Error")
                     }
                 )
             }
         }
     }
+
     private val _detailUiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val detailUiState = _detailUiState.asStateFlow()
 
@@ -99,6 +101,7 @@ class DisneyAPIViewModel(
             )
         }
     }
+
     fun favourite(character: DisneyCharacter) {
         viewModelScope.launch {
             val newFavoriteStatus = !character.favourite
@@ -121,9 +124,11 @@ class DisneyAPIViewModel(
             )
         }
     }
+
     fun selectCharacter(character: DisneyCharacter) {
         _detailUiState.value = DetailUiState.Success(character)
     }
+
     fun exportDatabaseToJson(context: Context) {
         viewModelScope.launch() {
             val result = getCharactersUseCase()
@@ -137,14 +142,15 @@ class DisneyAPIViewModel(
                         Types.newParameterizedType(List::class.java, DisneyCharacter::class.java)
                     val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
                     val jsonString = adapter.toJson(charactersList)
-                    val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                    val downloadsDir =
+                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
                     val file = File(downloadsDir, "disney_characters.json")
 
                     file.writeText(jsonString)
 
                     MediaScannerConnection.scanFile(context, arrayOf(file.absolutePath), null, null)
                     Log.d("ExportJSON", "Success! Saved to: ${file.absolutePath}")
-                }catch (e: Exception) {
+                } catch (e: Exception) {
                     Log.e("ExportJSON", "Erreur lors de l'export", e)
                 }
             }.onFailure { e ->
@@ -152,6 +158,7 @@ class DisneyAPIViewModel(
             }
         }
     }
+
     fun deleteCharacter(character: DisneyCharacter) {
         viewModelScope.launch {
             val currentState = _uiState.value
@@ -161,11 +168,38 @@ class DisneyAPIViewModel(
             }
         }
     }
+
     fun sortCharactersAZ() {
         val currentState = _uiState.value
         if (currentState is DisneyUIState.Success) {
             val sortedList = currentState.characters.sortedBy { it.name }
             _uiState.value = DisneyUIState.Success(sortedList)
+        }
+    }
+
+    fun sortCharactersfilms() {
+        val currentState = _uiState.value
+        if (currentState is DisneyUIState.Success) {
+            val sortedList = currentState.characters.sortedBy { it.films.isNotEmpty() }
+            _uiState.value = DisneyUIState.Success(sortedList)
+        }
+    }
+
+    fun sortCharactersByGames() {
+        val currentState = _uiState.value
+        if (currentState is DisneyUIState.Success) {
+            val sortedList = currentState.characters.sortedBy { it.videoGames.isNotEmpty() }
+            _uiState.value = DisneyUIState.Success(sortedList)
+
+        }
+    }
+
+    fun sortCharactersByParks() {
+        val currentState = _uiState.value
+        if (currentState is DisneyUIState.Success) {
+            val sortedList = currentState.characters.sortedBy { it.parkAttractions.isNotEmpty() }
+            _uiState.value = DisneyUIState.Success(sortedList)
+
         }
     }
 }

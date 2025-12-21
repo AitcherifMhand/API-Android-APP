@@ -5,15 +5,21 @@ import android.graphics.drawable.Icon
 import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
@@ -29,6 +35,7 @@ import androidx.core.content.ContextCompat.startActivity
 import androidx.room.util.query
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
+import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
@@ -158,36 +165,40 @@ fun moreInformation(query: String) {
     }
 
 }
-//@Composable
-//fun filteringDropdownMenu() {
-//    var expanded by remember { mutableStateOf(false) }
-//    Box(
-//        modifier = Modifier
-//            .padding(16.dp)
-//    ) {
-//        IconButton(onClick = { expanded = !expanded }) {
-//            Icon(Icons.Default.MoreVert, contentDescription = "Filter by")
-//        }
-//        DropdownMenu(
-//            expanded = expanded,
-//            onDismissRequest = { expanded = false }
-//        ) {
-//            DropdownMenuItem(
-//                text = { Text("Name") },
-//                onClick = { /* */ }
-//            )
-//            DropdownMenuItem(
-//                text = { Text("Movies") },
-//                onClick = { /* */ }
-//            )
-//            DropdownMenuItem(
-//                text = { Text("Games") },
-//                onClick = { /* */ }
-//            )
-//            DropdownMenuItem(
-//                text = { Text("Parks") },
-//                onClick = { /**/ }
-//            )
-//        }
-//    }
-//}
+@Composable
+fun filteringDropdownMenu(viewModel: DisneyAPIViewModel) {
+    var expanded by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    Box(
+        modifier = Modifier
+            .padding(16.dp)
+    ) {
+        IconButton(onClick = { expanded = !expanded }) {
+            Icon(Icons.Default.MoreVert, contentDescription = "Filter by")
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            DropdownMenuItem(
+                text = { Text("Name") },
+                onClick = {
+                    viewModel.sortCharactersAZ()
+                    expanded = false
+                }
+            )
+            DropdownMenuItem(
+                text = { Text("Movies") },
+                onClick = { viewModel.sortCharactersfilms() }
+            )
+            DropdownMenuItem(
+                text = { Text("Games") },
+                onClick = { viewModel.sortCharactersByGames() }
+            )
+            DropdownMenuItem(
+                text = { Text("Parks") },
+                onClick = { viewModel.sortCharactersByParks() }
+            )
+        }
+    }
+}

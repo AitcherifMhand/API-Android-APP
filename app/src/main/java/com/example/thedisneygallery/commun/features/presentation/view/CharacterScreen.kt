@@ -49,7 +49,7 @@ fun CharactersScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)},onSortClick = { viewModel.sortCharactersAZ() })}, floatingActionButton = {/*ActionList()*/}, floatingActionButtonPosition = FabPosition.End) {
+    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)},onSortClick = { viewModel.sortCharactersAZ() },viewModel = viewModel)}, floatingActionButton = {/*ActionList()*/}, floatingActionButtonPosition = FabPosition.End) {
         innerPadding ->
         Box(
             modifier = Modifier
@@ -127,7 +127,7 @@ fun CharactersScreen(
 }
 
 @Composable
-fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () -> Unit) {
+fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () -> Unit,viewModel: DisneyAPIViewModel) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -148,14 +148,6 @@ fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () ->
             singleLine = true,
             shape = MaterialTheme.shapes.medium
         )
-        Button(
-            onClick = onSortClick,
-            contentPadding = PaddingValues(0.dp),
-            modifier = Modifier.width(50.dp).height(56.dp),
-            shape = MaterialTheme.shapes.medium
-        ) {
-            Text("A-Z")
-
-        }
+        filteringDropdownMenu(viewModel)
     }
 }
