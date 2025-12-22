@@ -106,17 +106,15 @@ class DisneyAPIViewModel(
         viewModelScope.launch {
             val newFavoriteStatus = !character.favourite
             updateCharacterUseCase(character, newFavoriteStatus).fold(
-                onSuccess = { _ ->
+                onSuccess = { updatedList ->
                     val currentDetailState = _detailUiState.value
                     if (currentDetailState is DetailUiState.Success && currentDetailState.character._id == character._id) {
                         _detailUiState.value = DetailUiState.Success(
                             currentDetailState.character.copy(favourite = newFavoriteStatus)
                         )
                     }
-                    val currentList = _results.value.map {
-                        if (it._id == character._id) it.copy(favourite = newFavoriteStatus) else it
-                    }
-                    _results.value = currentList
+                    _results.value = updatedList
+                    _uiState.value = DisneyUIState.Success(updatedList)
                 },
                 onFailure = { e ->
                     Log.e("Favourite update Error", "database update failure")

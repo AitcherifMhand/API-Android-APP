@@ -41,8 +41,13 @@ class DisneyRepository(
 
     override suspend fun getCharacterById(id: Int): Result<DisneyCharacter> {
         return try {
-            val response = apiService.getCharacterByID(id)
-            Result.success(response.data)
+            val localChar = daoCharacter.getCharacterByID(id)
+            if (localChar != null) {
+                Result.success(localChar)
+            } else {
+                val response = apiService.getCharacterByID(id)
+                Result.success(response.data)
+            }
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -54,8 +59,8 @@ class DisneyRepository(
         return try {
             daoCharacter.updateCharacterFavourite(character._id,favourite)
             Log.d("updatedCharacter", "updated successfully")
-            val response = apiService.getAllCharacters()
-            Result.success(response.data)
+            val response = daoCharacter.getAllCharacters()
+            Result.success(response)
         } catch (e: Exception) {
             Result.failure(e)
         }

@@ -110,21 +110,11 @@ fun CharacterCard(
                     text = character.name,
                     style = MaterialTheme.typography.titleMedium,
                 )
-                if (character.films.isNotEmpty()) {
-                    Text(
-                        text = "Films: ${character.films.joinToString(", ")}",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.secondary,
-                        maxLines = 2
-                    )
-                }
-                if (character.tvShows.isNotEmpty()) {
-                    Text(
-                        text = "TV Shows: ${character.tvShows.joinToString(", ")}",
+                Text(
+                        text = "More about this character",
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 2
                     )
-                }
 
             }
             // Favorite Button

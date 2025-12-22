@@ -16,7 +16,7 @@ interface DisneyCharacterDao{
 
     @Query("SELECT * FROM Disney_Character WHERE _id = :id")
     suspend fun getCharacterByID(id: Int): DisneyCharacter
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAllCharacters(character: List<DisneyCharacter>)
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertCharacter(character: DisneyCharacter)
