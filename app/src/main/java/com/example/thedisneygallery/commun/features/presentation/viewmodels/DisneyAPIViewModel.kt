@@ -122,7 +122,13 @@ class DisneyAPIViewModel(
             )
         }
     }
-
+    fun showFavouritesOnly() {
+        val currentState = _uiState.value
+        if (currentState is DisneyUIState.Success) {
+            val favs = currentState.characters.filter { it.favourite }
+            _uiState.value = DisneyUIState.Success(favs)
+        }
+    }
     fun selectCharacter(character: DisneyCharacter) {
         _detailUiState.value = DetailUiState.Success(character)
     }
