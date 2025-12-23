@@ -11,18 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.rememberDrawerState
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,7 +53,6 @@ fun SelectMultiple() {
         onClick = {/*TODO*/ },
         modifier = Modifier.offset(x = (-16).dp, y = (-24).dp)
     ) {
-        Icon(imageVector = Icons.Default.CheckCircle, contentDescription = "Select")
     }
     //ActionList()
 }
@@ -72,18 +61,12 @@ fun SelectMultiple() {
 fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onExportJsonClick: () -> Unit,onDeleteClick: (DisneyCharacter) -> Unit) {
     favouriteBtn(favourite = character.favourite, onClick = {onFavoriteClick(character)})
     CopyandPaste()
-    CharacterDetailScreen()
     DeleteCharacter(onClick = { onDeleteClick(character) })
-    ExportToJSON(onExportJsonClick)
 }
 
 @Composable
 fun favouriteBtn(favourite: Boolean, onClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.tertiary)
-    ) {
+    Column() {
         Button(onClick = onClick) {
             Text(text = if (favourite) " Unfavourite" else "Favourite")
             Log.d("clicked it works ", "succesful favourite update")

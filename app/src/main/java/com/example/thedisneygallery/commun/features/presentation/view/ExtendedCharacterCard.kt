@@ -1,5 +1,6 @@
 package com.example.thedisneygallery.commun.features.presentation.view
 
+import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -99,7 +100,7 @@ fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewM
                 .background(MaterialTheme.colorScheme.primary)
         )
 
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(16.dp).background(MaterialTheme.colorScheme.tertiary)) {
             Text(
                 text = character.name,
                 style = MaterialTheme.typography.headlineLarge,
@@ -111,22 +112,25 @@ fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewM
             DetailSection("TV Shows", character.tvShows)
             DetailSection("Video Games", character.videoGames)
             DetailSection("Park Attractions", character.parkAttractions)
-        }
-        Spacer(modifier = Modifier.height(24.dp))
-
-        ButtonList(
-            character = character,
-            onFavoriteClick = { character ->
-                viewModel.favourite(character)},
+            DetailSection("allies",character.allies)
+            DetailSection("Short Films",character.shortFilms)
+            DetailSection("enemies",character.enemies)
+            ButtonList(
+                character = character,
+                onFavoriteClick = { character ->
+                    viewModel.favourite(character)},
                 onExportJsonClick = {
                     viewModel.exportDatabaseToJson(context)
-                    },
-            onDeleteClick = { char ->
-                viewModel.deleteCharacter(char)
-                onBackClick()
-            })
-        moreInformation(character.name)
-        shareWithFriends("https://api.disneyapi.dev/character/"+character._id)
+                },
+                onDeleteClick = { char ->
+                    viewModel.deleteCharacter(char)
+                    onBackClick()
+                })
+            moreInformation(character.name)
+            shareWithFriends("https://api.disneyapi.dev/character/"+character._id)
+        }
+
+
     }
 }
 
@@ -137,11 +141,21 @@ fun DetailSection(title: String, items: List<String>) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.inversePrimary
         )
         Text(
             text = items.joinToString(", "),
             style = MaterialTheme.typography.bodyMedium,
+        )
+    }else{
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.inversePrimary
+        )
+        Text(
+            text = "No $title "
         )
     }
 }
