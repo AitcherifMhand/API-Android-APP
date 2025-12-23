@@ -119,9 +119,6 @@ fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewM
                 character = character,
                 onFavoriteClick = { character ->
                     viewModel.favourite(character)},
-                onExportJsonClick = {
-                    viewModel.exportDatabaseToJson(context)
-                },
                 onDeleteClick = { char ->
                     viewModel.deleteCharacter(char)
                     onBackClick()

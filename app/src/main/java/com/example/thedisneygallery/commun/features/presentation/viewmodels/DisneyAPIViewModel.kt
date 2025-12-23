@@ -2,6 +2,7 @@ package com.example.thedisneygallery.commun.features.presentation.viewmodels
 
 import android.content.Context
 import android.media.MediaScannerConnection
+import android.net.Uri
 import android.os.Environment
 import android.util.Log
 import androidx.compose.runtime.State
@@ -11,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharacterDetailsUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
+import com.example.thedisneygallery.commun.features.domain.usecases.GetFavouriteCharactersUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.searchCharacterUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 import com.example.thedisneygallery.commun.features.presentation.view.DetailUiState
@@ -21,14 +23,17 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.BufferedReader
 import java.io.File
+import java.io.InputStreamReader
 import java.net.UnknownHostException
 
 class DisneyAPIViewModel(
     private val getCharactersUseCase: GetCharactersUseCase,
     private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase,
     private val searchCharacterUseCase: searchCharacterUseCase,
-    private val updateCharacterUseCase: updateCharacterUseCase
+    private val updateCharacterUseCase: updateCharacterUseCase,
+    private val favouritesUseCase: GetFavouriteCharactersUseCase
 ) : ViewModel() {
 
     private val _results = mutableStateOf<List<DisneyCharacter>>(listOf())
@@ -133,36 +138,6 @@ class DisneyAPIViewModel(
         _detailUiState.value = DetailUiState.Success(character)
     }
 
-    fun exportDatabaseToJson(context: Context) {
-        viewModelScope.launch() {
-            val result = getCharactersUseCase()
-            result.onSuccess { charactersList ->
-                try {
-                    val moshi = Moshi.Builder()
-                        .add(KotlinJsonAdapterFactory())
-                        .build()
-
-                    val listType =
-                        Types.newParameterizedType(List::class.java, DisneyCharacter::class.java)
-                    val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
-                    val jsonString = adapter.toJson(charactersList)
-                    val downloadsDir =
-                        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                    val file = File(downloadsDir, "disney_characters.json")
-
-                    file.writeText(jsonString)
-
-                    MediaScannerConnection.scanFile(context, arrayOf(file.absolutePath), null, null)
-                    Log.d("ExportJSON", "Success! Saved to: ${file.absolutePath}")
-                } catch (e: Exception) {
-                    Log.e("ExportJSON", "Erreur lors de l'export", e)
-                }
-            }.onFailure { e ->
-                Log.e("ExportJSON", "Impossible de récupérer les données", e)
-            }
-        }
-    }
-
     fun deleteCharacter(character: DisneyCharacter) {
         viewModelScope.launch {
             val currentState = _uiState.value
@@ -204,6 +179,63 @@ class DisneyAPIViewModel(
             val sortedList = currentState.characters.sortedBy { it.parkAttractions.isNotEmpty() }
             _uiState.value = DisneyUIState.Success(sortedList)
 
+        }
+    }
+    fun exportFavouritesToJson(context: Context) {
+        viewModelScope.launch {
+            favouritesUseCase().fold(
+                onSuccess = { favList ->
+                    if (favList.isEmpty()) {
+                        Log.d("ExportJSON", "No favourites to export.")
+                    }
+
+                    try {
+                        val moshi = Moshi.Builder().add(KotlinJsonAdapterFactory()).build()
+                        val listType = Types.newParameterizedType(List::class.java, DisneyCharacter::class.java)
+                        val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
+                        val jsonString = adapter.toJson(favList)
+
+                        val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                        val file = File(downloadsDir, "disney_favourites.json")
+                        file.writeText(jsonString)
+
+                        MediaScannerConnection.scanFile(context, arrayOf(file.absolutePath), null, null)
+                        Log.d("ExportJSON", "Favourites exported to: ${file.absolutePath}")
+                    } catch (e: Exception) {
+                        Log.e("ExportJSON", "Error exporting favourites", e)
+                    }
+                },
+                onFailure = { e ->
+                    Log.e("ExportJSON", "Failed to fetch favourites", e)
+                }
+            )
+        }
+    }
+
+    fun importFavouritesFromJSON(context: Context, uri: Uri) {
+        viewModelScope.launch {
+            try {
+                val contentResolver = context.contentResolver
+                val stringBuilder = StringBuilder()
+                contentResolver.openInputStream(uri)?.use { inputStream ->
+                    BufferedReader(InputStreamReader(inputStream)).use { reader ->
+                        var line: String? = reader.readLine()
+                        while (line != null) {
+                            stringBuilder.append(line)
+                            line = reader.readLine()
+                        }
+                    }
+                }
+                val jsonString = stringBuilder.toString()
+                val moshi = Moshi.Builder().add(KotlinJsonAdapterFactory()).build()
+                val listType = Types.newParameterizedType(List::class.java, DisneyCharacter::class.java)
+                val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
+
+                val importedList = adapter.fromJson(jsonString) ?: emptyList()
+
+            } catch (e: Exception) {
+                Log.e("ImportJSON", "Error reading file", e)
+            }
         }
     }
 }

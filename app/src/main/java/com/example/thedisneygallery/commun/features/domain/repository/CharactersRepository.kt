@@ -8,5 +8,5 @@ interface CharactersRepository {
     suspend fun getCharacterById(id: Int): Result<DisneyCharacter>
     suspend fun updateCharacter(character: DisneyCharacter,favourite : Boolean): Result<List<DisneyCharacter>>
     suspend fun searchCharacter(query: String): Result<List<DisneyCharacter>>
-
+    suspend fun getFavouriteCharacters(): Result<List<DisneyCharacter>>
 }

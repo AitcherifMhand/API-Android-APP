@@ -30,21 +30,7 @@ interface DisneyCharacterDao{
     fun deleteAll()
     @Query("SELECT * FROM Disney_Character WHERE name LIKE '%'|| :text ||'%'")
     suspend fun searchCharacter(text:String): List<DisneyCharacter>
-    /*
-    * Querie SQL pour les tris
-    * */
-    @Query("SELECT * FROM Disney_Character ORDER BY name ASC")
-    fun sortByNameASC():List<DisneyCharacter>
-    @Query("SELECT * FROM Disney_Character ORDER BY name DESC")
-    fun sortByNameDESC():List<DisneyCharacter>
-    @Query("SELECT * FROM Disney_Character ORDER BY films DESC")
-    fun sortByFilmsDESC():List<DisneyCharacter>
-    @Query("SELECT * FROM Disney_Character ORDER BY tvShows DESC")
-    fun sortByTvShowsDESC():List<DisneyCharacter>
-    @Query("SELECT * FROM Disney_Character ORDER BY parkAttractions DESC")
-    fun sortByParkAttractionsDESC():List<DisneyCharacter>
-    @Query("SELECT * FROM Disney_Character ORDER BY videoGames DESC")
-    fun sortByVideoGamesDESC():List<DisneyCharacter>
-
+    @Query("SELECT * FROM Disney_Character WHERE favourite = 1")
+    suspend fun getFavouriteCharacters(): List<DisneyCharacter>
 
 }

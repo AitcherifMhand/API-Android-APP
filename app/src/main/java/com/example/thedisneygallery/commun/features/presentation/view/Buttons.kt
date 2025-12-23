@@ -4,20 +4,29 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -31,34 +40,81 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
 
 @Composable
-fun ActionList(onExportJsonClick: () -> Unit) {
-    FavouriteMulti()
-    ExportToJSON(onExportJsonClick)
-}
+fun ActionList(viewModel: DisneyAPIViewModel) {
+    var expanded by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
-@Composable
-fun ExportToJSON(onExportClick: () -> Unit) {
-    Button(onClick = onExportClick) {
-        Text(text = "Export to JSON")
+    val importLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        uri?.let { viewModel.importFavouritesFromJSON(context, it) }
+    }
+
+    Column(
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        if (expanded) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(end = 4.dp)
+            ) {
+                Text(
+                    text = "Export JSON",
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+                SmallFloatingActionButton(
+                    onClick = {
+                        viewModel.exportFavouritesToJson(context)
+                        expanded = false
+                    }
+                ) {
+                    Icon(Icons.Default.Share, contentDescription = "Export")
+                }
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(end = 4.dp)
+            ) {
+                Text(
+                    text = "Import JSON",
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+                SmallFloatingActionButton(
+                    onClick = {
+                        importLauncher.launch(arrayOf("application/json"))
+                        expanded = false
+                    },
+                ) {
+                    Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Import")
+                }
+            }
+        }
+        FloatingActionButton(
+            onClick = { expanded = !expanded },
+            containerColor = MaterialTheme.colorScheme.tertiary
+        ) {
+            Icon(
+                imageVector = if (expanded) Icons.Default.Clear else Icons.Default.Add,
+                contentDescription = "Actions"
+            )
+        }
     }
 }
-
 @Composable
 fun FavouriteMulti() {
 }
-
 @Composable
-fun SelectMultiple() {
-    FloatingActionButton(
-        onClick = {/*TODO*/ },
-        modifier = Modifier.offset(x = (-16).dp, y = (-24).dp)
-    ) {
-    }
-    //ActionList()
-}
-
-@Composable
-fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onExportJsonClick: () -> Unit,onDeleteClick: (DisneyCharacter) -> Unit) {
+fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onDeleteClick: (DisneyCharacter) -> Unit) {
     favouriteBtn(favourite = character.favourite, onClick = {onFavoriteClick(character)})
     CopyandPaste()
     DeleteCharacter(onClick = { onDeleteClick(character) })
@@ -81,14 +137,6 @@ fun CopyandPaste() {
         Text(text = "Copy and Paste")
     }
 }
-
-@Composable
-fun CharacterDetailScreen() {
-    Button(onClick = { /*TODO*/ }) {
-        Text(text = "Character Detail Screen")
-    }
-}
-
 @Composable
 fun DeleteCharacter(onClick: () -> Unit) {
     Button(
@@ -98,15 +146,6 @@ fun DeleteCharacter(onClick: () -> Unit) {
         Text(text = "Delete")
     }
 }
-
-// Sorting composable
-@Composable
-fun sortCharacters() {
-    Button(onClick = { /*TODO*/ }) {
-        Text(text = "Sort Characters")
-    }
-}
-
 // intents composables
 /*
 * Share with Friends through messages
@@ -151,7 +190,6 @@ fun moreInformation(query: String) {
 @Composable
 fun filteringDropdownMenu(viewModel: DisneyAPIViewModel) {
     var expanded by remember { mutableStateOf(false) }
-    val context = LocalContext.current
     Box(
         modifier = Modifier
             .padding(16.dp)

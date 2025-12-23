@@ -26,3 +26,9 @@ class searchCharacterUseCase(private val repository: CharactersRepository){
         return repository.searchCharacter(character)
     }
 }
+class  GetFavouriteCharactersUseCase(private val repository: CharactersRepository){
+    suspend operator fun invoke():Result<List<DisneyCharacter>>{
+        return repository.getFavouriteCharacters()
+    }
+
+}
