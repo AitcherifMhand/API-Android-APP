@@ -36,8 +36,7 @@ import androidx.databinding.DataBindingUtil.setContentView
 
 
 @Composable
-fun favouritesCharacterCard(    character: DisneyCharacter,
-                                modifier: Modifier = Modifier){
+fun favouritesCharacterCard(    character: DisneyCharacter){
     Card() {
         Row(
             modifier = Modifier

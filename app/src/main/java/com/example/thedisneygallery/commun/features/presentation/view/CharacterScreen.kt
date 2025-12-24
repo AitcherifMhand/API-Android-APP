@@ -125,7 +125,69 @@ fun CharactersScreen(
         }
     }
 }
+@Composable
+fun FavouritesCharacterScreen(
+    viewModel: DisneyAPIViewModel = viewModel(),
+    onCharacterClicked: (DisneyCharacter) -> Unit = {}
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
+    Scaffold (floatingActionButton = {ActionList(viewModel)}, floatingActionButtonPosition = FabPosition.End) {
+        innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding).background(MaterialTheme.colorScheme.primary),
+            contentAlignment = Alignment.Center
+        ) {
+            when (val state = uiState) {
+                is DisneyUIState.Loading -> {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.tertiary, strokeWidth = 4.dp)
+                }
+
+                is DisneyUIState.Error -> {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = state.message,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                    }
+                }
+
+                is DisneyUIState.Success -> {
+                    if (state.characters.isEmpty()) {
+                        Text("Aucune donnée disponible")
+                    } else {
+                        if (isLandscape) {
+                            LazyVerticalGrid(
+
+                                columns = GridCells.Fixed(2),
+                                contentPadding = PaddingValues(8.dp)
+                            ) {
+                                items(state.characters) { character ->
+                                    favouritesCharacterCard(character = character)
+                                }
+                            }
+                        } else {
+                            LazyColumn(
+                                contentPadding = PaddingValues(8.dp)
+                            ) {
+                                items(state.characters) { character ->
+                                    favouritesCharacterCard(character = character)
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+}
 @Composable
 fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () -> Unit,viewModel: DisneyAPIViewModel) {
     Row(
