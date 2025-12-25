@@ -37,6 +37,8 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -97,7 +99,7 @@ fun CharactersScreen(
     val searchQuery by viewModel.searchQuery.collectAsState()
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-
+    val selectedIds = remember { mutableStateListOf<Int>() }
     Scaffold (topBar = {
         Column(modifier = Modifier.fillMaxWidth()) {
             SearchBar(
@@ -111,7 +113,9 @@ fun CharactersScreen(
             OnlineMode(isOffline = isOffline)
         }
     },
-        floatingActionButton = { ActionList(viewModel) },
+        floatingActionButton = { ActionList(viewModel,selectedIds){
+            selectedIds.clear() }
+                               },
         floatingActionButtonPosition = FabPosition.End
     ) {innerPadding ->
         Box(
@@ -153,6 +157,11 @@ fun CharactersScreen(
                                 items(state.characters) { character ->
                                     CharacterCard(
                                         character = character,
+                                        isSelected = selectedIds.contains(character._id),
+                                        onCheckedChange = { isChecked ->
+                                            if (isChecked) selectedIds.add(character._id)
+                                            else selectedIds.remove(character._id)
+                                        },
                                         onClick = { character -> viewModel.selectCharacter(character)
                                             onCharacterClicked(character)},
                                         onFavoriteClick = { char ->
@@ -172,6 +181,11 @@ fun CharactersScreen(
                                 items(state.characters) { character ->
                                     CharacterCard(
                                         character = character,
+                                        isSelected = selectedIds.contains(character._id),
+                                        onCheckedChange = { isChecked ->
+                                            if (isChecked) selectedIds.add(character._id)
+                                            else selectedIds.remove(character._id)
+                                        },
                                         onClick = { character -> viewModel.selectCharacter(character)
                                             onCharacterClicked(character)},
                                         onFavoriteClick = { char ->
@@ -200,7 +214,7 @@ fun FavouritesCharacterScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (floatingActionButton = {ActionList(viewModel)}, floatingActionButtonPosition = FabPosition.End) {
+    Scaffold (floatingActionButton = {ActionList(viewModel,selectedIds = emptyList<Int>()){}}, floatingActionButtonPosition = FabPosition.End) {
         innerPadding ->
         Box(
             modifier = Modifier

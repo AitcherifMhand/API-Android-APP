@@ -40,7 +40,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
 
 @Composable
-fun ActionList(viewModel: DisneyAPIViewModel) {
+fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelection: () -> Unit ) {
     var expanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
@@ -98,6 +98,28 @@ fun ActionList(viewModel: DisneyAPIViewModel) {
                     Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Import")
                 }
             }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(end = 4.dp)
+            ) {
+                Text(
+                    text = "Favourite Multiple",
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+                SmallFloatingActionButton(
+                    onClick = {
+                        viewModel.favouriteList(selectedIds)
+                        onClearSelection()
+                        expanded = false
+                    }
+                ) {
+                    Icon(Icons.Default.Share, contentDescription = "Favourite")
+                }
+            }
         }
         FloatingActionButton(
             onClick = { expanded = !expanded },
@@ -109,9 +131,6 @@ fun ActionList(viewModel: DisneyAPIViewModel) {
             )
         }
     }
-}
-@Composable
-fun FavouriteMulti() {
 }
 @Composable
 fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onDeleteClick: (DisneyCharacter) -> Unit) {

@@ -130,6 +130,13 @@ class DisneyAPIViewModel(
             )
         }
     }
+    fun favouriteList(ids: List<Int>) {
+        val currentList = (_uiState.value as? DisneyUIState.Success)?.characters ?: return
+
+        currentList.filter { it._id in ids }.forEach { character ->
+            favourite(character)
+        }
+    }
     fun showFavouritesOnly() {
             viewModelScope.launch {
                 _uiState.value = DisneyUIState.Loading

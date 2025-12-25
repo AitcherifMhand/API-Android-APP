@@ -68,13 +68,13 @@ fun favouritesCharacterCard(    character: DisneyCharacter){
 @Composable
 fun CharacterCard(
     character: DisneyCharacter,
+    isSelected: Boolean,
     modifier: Modifier = Modifier,
     onCheckedChange: ((Boolean) -> Unit)? = null,
     onClick: (DisneyCharacter) -> Unit,
     onFavoriteClick: (DisneyCharacter) -> Unit,
     onDeleteClick: (DisneyCharacter) -> Unit
 ) {
-    var isChecked by remember { mutableStateOf(false) }
     Card(
         modifier = modifier
             .padding(8.dp)
@@ -88,11 +88,8 @@ fun CharacterCard(
                 .fillMaxWidth()
         ) {
             Checkbox(
-                checked = isChecked,
-                onCheckedChange = { newStatus ->
-                    isChecked = newStatus
-                    onCheckedChange?.invoke(newStatus)
-                }
+                checked = isSelected,
+                onCheckedChange = onCheckedChange
             )
             AsyncImage(
                 model = character.imageUrl,

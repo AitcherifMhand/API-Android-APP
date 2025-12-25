@@ -13,10 +13,6 @@ import retrofit2.http.Path
 public interface DisneyAPIService {
     @GET("character")
     suspend fun getAllCharacters(): DisneyJSON
-
-    @GET("character")
-    suspend fun getCharacterId(): Int
-
     @GET("character/{id}")
     suspend fun getCharacterByID(@Path("id") id: Int): DisneyIDJSON
 }
