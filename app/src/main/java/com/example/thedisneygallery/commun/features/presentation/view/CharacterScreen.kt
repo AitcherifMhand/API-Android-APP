@@ -2,6 +2,7 @@ package com.example.thedisneygallery.commun.features.presentation.view
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -20,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FabPosition
@@ -27,13 +30,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -41,6 +48,45 @@ import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 import kotlinx.coroutines.selects.select
 
+@Composable
+fun OnlineMode(isOffline: Boolean) {
+    if (isOffline) {
+        Surface(
+            color = MaterialTheme.colorScheme.errorContainer,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier.padding(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Warning,
+                    contentDescription = null,
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "Pas de connexion internet",
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                )
+            }
+        }
+    } else {
+        Surface(
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier.padding(8.dp),
+            ) {
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "en ligne",
+                    color = Color(0xFFE8F5E9)
+                    )
+            }
+        }
+
+    }
+}
 @Composable
 fun CharactersScreen(
     viewModel: DisneyAPIViewModel = viewModel(),
@@ -52,8 +98,22 @@ fun CharactersScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-    Scaffold (topBar = {SearchBar(query = searchQuery, onQueryChanged = {newQuery -> viewModel.onSearchQueryChanged(newQuery)},onSortClick = { viewModel.sortCharactersAZ() },viewModel = viewModel,onMenuClick= onMenuClick)}, floatingActionButton = {ActionList(viewModel)}, floatingActionButtonPosition = FabPosition.End) {
-        innerPadding ->
+    Scaffold (topBar = {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            SearchBar(
+                query = searchQuery,
+                onQueryChanged = { newQuery -> viewModel.onSearchQueryChanged(newQuery) },
+                onSortClick = { viewModel.sortCharactersAZ() },
+                viewModel = viewModel,
+                onMenuClick = onMenuClick
+            )
+            val isOffline = (uiState as? DisneyUIState.Success)?.isOffline == true
+            OnlineMode(isOffline = isOffline)
+        }
+    },
+        floatingActionButton = { ActionList(viewModel) },
+        floatingActionButtonPosition = FabPosition.End
+    ) {innerPadding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -73,6 +133,9 @@ fun CharactersScreen(
                             style = MaterialTheme.typography.bodyLarge
                         )
                         Spacer(modifier = Modifier.height(16.dp))
+                        Button(onClick = { viewModel.getResults() }) {
+                            Text("Réessayer")
+                        }
                     }
                 }
 

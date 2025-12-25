@@ -6,7 +6,7 @@ import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import com.example.thedisneygallery.commun.features.domain.repository.CharactersRepository
 
 class GetCharactersUseCase(private val repository: CharactersRepository) {
-    suspend operator fun invoke(): Result<List<DisneyCharacter>> {
+    suspend operator fun invoke(): Result<Pair<List<DisneyCharacter>, Boolean>> {
         return repository.getCharacters()
     }
 }

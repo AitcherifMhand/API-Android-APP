@@ -19,7 +19,7 @@ import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 
 sealed interface DisneyUIState {
     object Loading : DisneyUIState
-    data class Success(val characters: List<DisneyCharacter>) : DisneyUIState
+    data class Success(val characters: List<DisneyCharacter>,val isOffline: Boolean = false) : DisneyUIState
     data class Error(val message: String) : DisneyUIState
 
 }

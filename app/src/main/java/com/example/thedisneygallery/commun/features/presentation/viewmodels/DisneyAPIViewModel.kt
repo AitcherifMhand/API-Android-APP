@@ -56,8 +56,11 @@ class DisneyAPIViewModel(
             val result = getCharactersUseCase()
 
             result.fold(
-                onSuccess = { characters ->
-                    _uiState.value = DisneyUIState.Success(characters)
+                onSuccess = { (characters, isOffline) ->
+                    _uiState.value = DisneyUIState.Success(
+                        characters = characters,
+                        isOffline = isOffline
+                    )
                 },
                 onFailure = { exception ->
                     val message = when (exception) {

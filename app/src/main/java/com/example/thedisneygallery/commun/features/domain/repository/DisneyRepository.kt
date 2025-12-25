@@ -20,20 +20,20 @@ class DisneyRepository(
         Log.d("Creation de DisneyRepository", "Successfully Created")
     }
 
-    override suspend fun getCharacters(): Result<List<DisneyCharacter>> {
+    override suspend fun getCharacters(): Result<Pair<List<DisneyCharacter>, Boolean>> {
         return try {
             val response = apiService.getAllCharacters()
             val remoteCharacters = response.data
             daoCharacter.insertAllCharacters(remoteCharacters)
-            Log.d("Response", response.toString())
-            Result.success(response.data)
+
+            Result.success(Pair(response.data, false))
+
         } catch (e: Exception) {
-            var localCharacters = daoCharacter.getAllCharacters()
+            val localCharacters = daoCharacter.getAllCharacters()
             if (localCharacters.isNotEmpty()) {
-                Log.d("Error fetching characters remotely, using local data", e.toString())
-                Result.success(localCharacters)
+                Log.d("Repository", "Mode Offline activé")
+                Result.success(Pair(localCharacters, true))
             } else {
-                Log.e("Error fetching characters", e.toString())
                 Result.failure(e)
             }
         }
