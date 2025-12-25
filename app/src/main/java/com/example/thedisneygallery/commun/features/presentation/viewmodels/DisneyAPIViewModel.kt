@@ -49,7 +49,7 @@ class DisneyAPIViewModel(
         getResults()
     }
 
-    private fun getResults() {
+     fun getResults() {
         viewModelScope.launch {
             _uiState.value = DisneyUIState.Loading
 
@@ -128,12 +128,19 @@ class DisneyAPIViewModel(
         }
     }
     fun showFavouritesOnly() {
-        val currentState = _uiState.value
-        if (currentState is DisneyUIState.Success) {
-            val favs = currentState.characters.filter { it.favourite }
-            _uiState.value = DisneyUIState.Success(favs)
+            viewModelScope.launch {
+                _uiState.value = DisneyUIState.Loading
+                favouritesUseCase().fold(
+                    onSuccess = { favs ->
+                        _uiState.value = DisneyUIState.Success(favs)
+                    },
+                    onFailure = { e ->
+                        _uiState.value = DisneyUIState.Error(e.message ?: "Erreur chargement favoris")
+                    }
+                )
+            }
         }
-    }
+
     fun selectCharacter(character: DisneyCharacter) {
         _detailUiState.value = DetailUiState.Success(character)
     }
