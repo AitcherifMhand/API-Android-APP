@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Share
@@ -117,7 +118,29 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                         expanded = false
                     }
                 ) {
-                    Icon(Icons.Default.Share, contentDescription = "Favourite")
+                    Icon(Icons.Default.Favorite, contentDescription = "Favourite")
+                }
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(end = 4.dp)
+            ) {
+                Text(
+                    text = "Delete Multiple",
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+                SmallFloatingActionButton(
+                    onClick = {
+                        viewModel.deleteCharacterList(selectedIds)
+                        onClearSelection()
+                        expanded = false
+                    }
+                ) {
+                    Icon(Icons.Default.Clear, contentDescription = "Delete")
                 }
             }
         }

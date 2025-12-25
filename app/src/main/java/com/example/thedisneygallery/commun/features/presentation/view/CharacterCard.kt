@@ -30,10 +30,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.databinding.DataBindingUtil.setContentView
-
 
 @Composable
 fun favouritesCharacterCard(    character: DisneyCharacter){

@@ -164,6 +164,13 @@ class DisneyAPIViewModel(
             }
         }
     }
+    fun deleteCharacterList(ids: List<Int>) {
+        val currentList = (_uiState.value as? DisneyUIState.Success)?.characters ?: return
+
+        currentList.filter { it._id in ids }.forEach { character ->
+            deleteCharacter(character)
+        }
+    }
 
     fun sortCharactersAZ() {
         val currentState = _uiState.value
@@ -249,6 +256,24 @@ class DisneyAPIViewModel(
                 val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
 
                 val importedList = adapter.fromJson(jsonString) ?: emptyList()
+                var lastUpdatedList: List<DisneyCharacter>? = null
+
+                importedList.forEach { character ->
+                    updateCharacterUseCase(character, true).fold(
+                        onSuccess = { updatedList ->
+                            lastUpdatedList = updatedList
+                        },
+                        onFailure = { e ->
+                            Log.e("ImportJSON", "Failed to update character ${character.name}")
+                        }
+                    )
+                }
+                if (lastUpdatedList != null) {
+                    _results.value = lastUpdatedList!!
+                    _uiState.value = DisneyUIState.Success(lastUpdatedList!!)
+                } else {
+                    getResults()
+                }
 
             } catch (e: Exception) {
                 Log.e("ImportJSON", "Error reading file", e)
