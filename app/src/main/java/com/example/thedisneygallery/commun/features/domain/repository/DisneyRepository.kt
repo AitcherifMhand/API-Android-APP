@@ -82,13 +82,5 @@ class DisneyRepository(
             Result.failure(e)
         }
     }
-    suspend fun importFavourites(importedCharacters: List<DisneyCharacter>): Result<Unit> {
-        return try {
-            val charsToUpdate = importedCharacters.map { it.copy(favourite = true) }
-            daoCharacter.insertAllCharacters(charsToUpdate)
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
+
 }

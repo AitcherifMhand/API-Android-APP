@@ -27,7 +27,7 @@ class DisneyViewModelFactory(private  val applicationContext: Context) : ViewMod
             val searchCharacterUseCase = searchCharacterUseCase(repositoryImpl)
             val favouritesUseCase = GetFavouriteCharactersUseCase(repositoryImpl)
             @Suppress("UNCHECKED_CAST")
-            return DisneyAPIViewModel(useCase,detailUseCase, searchCharacterUseCase,updateCharacterUseCase,favouritesUseCase) as T
+            return DisneyAPIViewModel(applicationContext ,useCase,detailUseCase, searchCharacterUseCase,updateCharacterUseCase,favouritesUseCase) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }

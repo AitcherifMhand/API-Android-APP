@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     NavHost(navController = navController, startDestination = Routes.CharacterList.route) {
 
-                        // ROUTE 1 : CharacterListE
+                        // ROUTE 1 : CharacterList
                         composable(Routes.CharacterList.route) {
                             LaunchedEffect(Unit) { disneyViewModel.getResults() }
                             CharactersScreen(

@@ -7,6 +7,7 @@ import android.os.Environment
 import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
@@ -27,8 +28,17 @@ import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
 import java.net.UnknownHostException
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.coroutines.flow.map
 
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+enum class SortType { NONE, AZ, FILMS, GAMES, PARKS }
 class DisneyAPIViewModel(
+    private val context: Context,
     private val getCharactersUseCase: GetCharactersUseCase,
     private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase,
     private val searchCharacterUseCase: searchCharacterUseCase,
@@ -36,6 +46,9 @@ class DisneyAPIViewModel(
     private val favouritesUseCase: GetFavouriteCharactersUseCase
 ) : ViewModel() {
 
+
+    private val SORT_KEY = stringPreferencesKey("sort_mode")
+    private var rawList: List<DisneyCharacter> = emptyList()
     private val _results = mutableStateOf<List<DisneyCharacter>>(listOf())
     val results: State<List<DisneyCharacter>> = _results
 
@@ -44,33 +57,50 @@ class DisneyAPIViewModel(
     val uiState = _uiState.asStateFlow()
     private val _searchQuery = MutableStateFlow("")
     val searchQuery = _searchQuery.asStateFlow()
-
+    private var currentSortType: SortType = SortType.NONE
     init {
+        viewModelScope.launch {
+            context.dataStore.data
+                .map { preferences ->
+                    val sortName = preferences[SORT_KEY] ?: SortType.NONE.name
+                    try { SortType.valueOf(sortName) } catch (e: Exception) { SortType.NONE }
+                }
+                .collect { savedSortType ->
+                    currentSortType = savedSortType
+                    if (rawList.isNotEmpty()) {
+                        saveSort(savedSortType)
+                    }
+                }
+        }
         getResults()
     }
+    private fun saveSort(sortType: SortType) {
+        if (rawList.isEmpty()) return
 
-     fun getResults() {
-        viewModelScope.launch {
-            _uiState.value = DisneyUIState.Loading
-
-            val result = getCharactersUseCase()
-
-            result.fold(
-                onSuccess = { (characters, isOffline) ->
-                    _uiState.value = DisneyUIState.Success(
-                        characters = characters,
-                        isOffline = isOffline
-                    )
-                },
-                onFailure = { exception ->
-                    val message = when (exception) {
-                        is UnknownHostException -> "Pas de connexion internet"
-                        else -> "Une erreur est survenue: ${exception.message}"
-                    }
-                    _uiState.value = DisneyUIState.Error(message)
-                }
-            )
+        val sortedList = when (sortType) {
+            SortType.AZ -> rawList.sortedBy { it.name }
+            SortType.FILMS -> rawList.sortedByDescending { it.films.isNotEmpty() }
+            SortType.GAMES -> rawList.sortedByDescending { it.videoGames.isNotEmpty() }
+            SortType.PARKS -> rawList.sortedByDescending { it.parkAttractions.isNotEmpty() }
+            SortType.NONE -> rawList
         }
+
+        _uiState.value = DisneyUIState.Success(sortedList)
+    }
+     fun getResults() {
+         viewModelScope.launch {
+             _uiState.value = DisneyUIState.Loading
+             getCharactersUseCase().fold(
+                 onSuccess = { (characters, isOffline) ->
+                     rawList = characters
+                     saveSort(currentSortType)
+                 },
+                 onFailure = { exception ->
+                     val message = if (exception is UnknownHostException) "Pas de connexion internet" else exception.message ?: "Erreur"
+                     _uiState.value = DisneyUIState.Error(message)
+                 }
+             )
+         }
     }
 
     fun onSearchQueryChanged(query: String) {
@@ -82,6 +112,7 @@ class DisneyAPIViewModel(
             } else {
                 searchCharacterUseCase(query).fold(
                     onSuccess = { characters ->
+                        rawList = characters
                         _uiState.value = DisneyUIState.Success(characters)
                     },
                     onFailure = { exception ->
@@ -160,7 +191,7 @@ class DisneyAPIViewModel(
             val currentState = _uiState.value
             if (currentState is DisneyUIState.Success) {
                 val updatedList = currentState.characters.filter { it._id != character._id }
-                _uiState.value = DisneyUIState.Success(updatedList)
+                _uiState.value = DisneyUIState.Success(updatedList,currentState.isOffline)
             }
         }
     }
@@ -173,36 +204,26 @@ class DisneyAPIViewModel(
     }
 
     fun sortCharactersAZ() {
-        val currentState = _uiState.value
-        if (currentState is DisneyUIState.Success) {
-            val sortedList = currentState.characters.sortedBy { it.name }
-            _uiState.value = DisneyUIState.Success(sortedList)
-        }
+        saveSortPreference(SortType.AZ)
     }
 
     fun sortCharactersfilms() {
-        val currentState = _uiState.value
-        if (currentState is DisneyUIState.Success) {
-            val sortedList = currentState.characters.sortedBy { it.films.isNotEmpty() }
-            _uiState.value = DisneyUIState.Success(sortedList)
-        }
+        saveSortPreference(SortType.FILMS)
     }
 
     fun sortCharactersByGames() {
-        val currentState = _uiState.value
-        if (currentState is DisneyUIState.Success) {
-            val sortedList = currentState.characters.sortedBy { it.videoGames.isNotEmpty() }
-            _uiState.value = DisneyUIState.Success(sortedList)
-
-        }
+        saveSortPreference(SortType.GAMES)
     }
 
     fun sortCharactersByParks() {
-        val currentState = _uiState.value
-        if (currentState is DisneyUIState.Success) {
-            val sortedList = currentState.characters.sortedBy { it.parkAttractions.isNotEmpty() }
-            _uiState.value = DisneyUIState.Success(sortedList)
+        saveSortPreference(SortType.PARKS)
+    }
 
+    private fun saveSortPreference(sortType: SortType) {
+        viewModelScope.launch {
+            context.dataStore.edit { settings ->
+                settings[SORT_KEY] = sortType.name
+            }
         }
     }
     fun exportFavouritesToJson(context: Context) {

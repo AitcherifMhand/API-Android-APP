@@ -32,7 +32,7 @@ import coil.compose.AsyncImage
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 
 @Composable
-fun favouritesCharacterCard(    character: DisneyCharacter){
+fun favouritesCharacterCard(character: DisneyCharacter){
     Card() {
         Row(
             modifier = Modifier
