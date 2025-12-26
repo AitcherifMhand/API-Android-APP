@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -29,7 +30,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat.startActivity
 import androidx.room.util.query
@@ -158,7 +161,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
 @Composable
 fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onDeleteClick: (DisneyCharacter) -> Unit) {
     favouriteBtn(favourite = character.favourite, onClick = {onFavoriteClick(character)})
-    CopyandPaste()
+    CopyandPaste(character.name)
     DeleteCharacter(onClick = { onDeleteClick(character) })
 }
 
@@ -174,11 +177,20 @@ fun favouriteBtn(favourite: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-fun CopyandPaste() {
-    Button(onClick = { /*TODO*/ }) {
-        Text(text = "Copy and Paste")
+fun CopyandPaste(characterName: String) {
+    val clipboardManager = LocalClipboardManager.current
+    val context = LocalContext.current
+    Button(
+        onClick = {
+            val textToCopy = "$characterName (Disney character)"
+            clipboardManager.setText(AnnotatedString(textToCopy))
+            Toast.makeText(context, "Copié : $textToCopy", Toast.LENGTH_SHORT).show()
+        }
+        ) {
+        Text(text = "Copy and paste")
     }
 }
+
 @Composable
 fun DeleteCharacter(onClick: () -> Unit) {
     Button(
