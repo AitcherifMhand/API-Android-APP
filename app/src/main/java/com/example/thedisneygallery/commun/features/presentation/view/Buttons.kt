@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -30,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
@@ -70,6 +72,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                         .padding(end = 8.dp)
                         .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
                 SmallFloatingActionButton(
                     onClick = {
@@ -92,6 +95,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                         .padding(end = 8.dp)
                         .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
                 SmallFloatingActionButton(
                     onClick = {
@@ -113,6 +117,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                         .padding(end = 8.dp)
                         .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
                 SmallFloatingActionButton(
                     onClick = {
@@ -135,6 +140,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                         .padding(end = 8.dp)
                         .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
                         .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
                 SmallFloatingActionButton(
                     onClick = {
@@ -202,7 +208,7 @@ fun DeleteCharacter(onClick: () -> Unit) {
 }
 // intents composables
 /*
-* Share with Friends through messages
+* Share with Friends through messages Button composable
  */
 @Composable
 fun shareWithFriends(query: String) {
@@ -223,8 +229,9 @@ fun shareWithFriends(query: String) {
     }
 }
 
-/* Search in Browser
-* */
+/*
+Search in Browser Button, takes the name of the character as a parameter and search it on the web
+ */
 @Composable
 fun moreInformation(query: String) {
     val context = LocalContext.current.applicationContext
@@ -241,6 +248,11 @@ fun moreInformation(query: String) {
     }
 
 }
+
+/*
+* Sort by dropdown menu composable
+* allows the user to sort the characters by name, number of films, games and parks
+ * */
 @Composable
 fun filteringDropdownMenu(viewModel: DisneyAPIViewModel) {
     var expanded by remember { mutableStateOf(false) }
@@ -249,7 +261,7 @@ fun filteringDropdownMenu(viewModel: DisneyAPIViewModel) {
             .padding(16.dp)
     ) {
         IconButton(onClick = { expanded = !expanded }) {
-            Icon(Icons.Default.MoreVert, contentDescription = "Filter by")
+            Icon(Icons.Default.Build, contentDescription = "Filter by")
         }
         DropdownMenu(
             expanded = expanded,

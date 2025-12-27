@@ -41,17 +41,23 @@ class DisneyRepository(
 
     override suspend fun getCharacterById(id: Int): Result<DisneyCharacter> {
         return try {
+            val response = apiService.getCharacterByID(id)
+            val apiCharacter = response.data
+
+            val localCharacter = daoCharacter.getCharacterByID(id)
+            val isFavorite = localCharacter?.favourite ?: false
+            val finalCharacter = apiCharacter.copy(favourite = isFavorite)
+            daoCharacter.insertAllCharacters(listOf(finalCharacter))
+            Result.success(finalCharacter)
+        } catch (e: Exception) {
+            Log.e("Repository", "API fetch failed, falling back to local DB: ${e.message}")
             val localChar = daoCharacter.getCharacterByID(id)
             if (localChar != null) {
                 Result.success(localChar)
             } else {
-                val response = apiService.getCharacterByID(id)
-                Result.success(response.data)
+                Result.failure(e)
             }
-        } catch (e: Exception) {
-            Result.failure(e)
         }
-
     }
 
 

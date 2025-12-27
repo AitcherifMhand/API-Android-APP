@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
@@ -35,15 +36,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
@@ -52,41 +58,22 @@ import kotlinx.coroutines.selects.select
 
 @Composable
 fun OnlineMode(isOffline: Boolean) {
-    if (isOffline) {
-        Surface(
-            color = MaterialTheme.colorScheme.errorContainer,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Row(
-                modifier = Modifier.padding(8.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = null,
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "Pas de connexion internet",
-                    color = MaterialTheme.colorScheme.onErrorContainer,
-                )
-            }
-        }
-    } else {
-        Surface(
-            color = MaterialTheme.colorScheme.secondaryContainer,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Row(
-                modifier = Modifier.padding(8.dp),
-            ) {
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "en ligne",
-                    color = Color(0xFFE8F5E9)
-                    )
-            }
-        }
+    val backgroundColor = if (isOffline) MaterialTheme.colorScheme.error else Color(0xFF4CAF50)
+    val statusText = if (isOffline) "Pas de connexion internet" else "Connecté"
 
+    Surface(
+        color = backgroundColor.copy(alpha = 0.9f),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(24.dp)
+    ) {
+        Text(
+            text = statusText,
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            color = Color.White,
+            textAlign = TextAlign.Center
+        )
     }
 }
 @Composable
@@ -100,117 +87,132 @@ fun CharactersScreen(
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     val selectedIds = remember { mutableStateListOf<Int>() }
-    Scaffold (topBar = {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            SearchBar(
-                query = searchQuery,
-                onQueryChanged = { newQuery -> viewModel.onSearchQueryChanged(newQuery) },
-                onSortClick = { viewModel.sortCharactersAZ() },
-                viewModel = viewModel,
-                onMenuClick = onMenuClick
-            )
-            val isOffline = (uiState as? DisneyUIState.Success)?.isOffline == true
-            OnlineMode(isOffline = isOffline)
-        }
-    },
-        floatingActionButton = { ActionList(viewModel,selectedIds){
-            selectedIds.clear() }
-                               },
-        floatingActionButtonPosition = FabPosition.End
-    ) {innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding).background(MaterialTheme.colorScheme.primary),
-            contentAlignment = Alignment.Center
-        ) {
-            when (val state = uiState) {
-                is DisneyUIState.Loading -> {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.tertiary, strokeWidth = 4.dp)
-                }
+        Scaffold(
+            topBar = {
+                Column(modifier = Modifier
+                    .background(MaterialTheme.colorScheme.primary),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
 
-                is DisneyUIState.Error -> {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = state.message,
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodyLarge
+                ) {
+                    SearchBar(
+                        query = searchQuery,
+                        onQueryChanged = { newQuery -> viewModel.onSearchQueryChanged(newQuery) },
+                        onSortClick = { viewModel.sortCharactersAZ() },
+                        viewModel = viewModel,
+                        onMenuClick = onMenuClick
+                    )
+                    val isOffline = (uiState as? DisneyUIState.Success)?.isOffline == true
+                    OnlineMode(isOffline = isOffline)
+                }
+            },
+            floatingActionButton = {
+                ActionList(viewModel, selectedIds) {
+                    selectedIds.clear()
+                }
+            },
+            floatingActionButtonPosition = FabPosition.End
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding).background(MaterialTheme.colorScheme.primary),
+                contentAlignment = Alignment.Center
+            ) {
+                when (val state = uiState) {
+                    is DisneyUIState.Loading -> {
+                        CircularProgressIndicator(
+                            color = MaterialTheme.colorScheme.tertiary,
+                            strokeWidth = 4.dp
                         )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Button(onClick = { viewModel.getResults() }) {
-                            Text("Réessayer")
+                    }
+
+                    is DisneyUIState.Error -> {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = state.message,
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Button(onClick = { viewModel.getResults() }) {
+                                Text("Réessayer")
+                            }
                         }
                     }
-                }
 
-                is DisneyUIState.Success -> {
-                    if (state.characters.isEmpty()) {
-                        Text("Aucune donnée disponible")
-                    } else {
-                        if (isLandscape) {
-                            LazyVerticalGrid(
-
-                                columns = GridCells.Fixed(2),
-                                contentPadding = PaddingValues(8.dp)
-                            ) {
-
-                                items(state.characters) { character ->
-                                    CharacterCard(
-                                        character = character,
-                                        isSelected = selectedIds.contains(character._id),
-                                        onCheckedChange = { isChecked ->
-                                            if (isChecked) selectedIds.add(character._id)
-                                            else selectedIds.remove(character._id)
-                                        },
-                                        onClick = { character -> viewModel.selectCharacter(character)
-                                            onCharacterClicked(character)},
-                                        onFavoriteClick = { char ->
-                                            viewModel.favourite(char)
-                                        },
-                                        onDeleteClick = { char ->
-                                            viewModel.deleteCharacter(char)
-                                        }
-                                    )
-                                }
-                            }
-
+                    is DisneyUIState.Success -> {
+                        if (state.characters.isEmpty()) {
+                            Text("Aucune donnée disponible")
                         } else {
-                            LazyColumn(
-                                contentPadding = PaddingValues(8.dp)
-                            ) {
-                                items(state.characters) { character ->
-                                    CharacterCard(
-                                        character = character,
-                                        isSelected = selectedIds.contains(character._id),
-                                        onCheckedChange = { isChecked ->
-                                            if (isChecked) selectedIds.add(character._id)
-                                            else selectedIds.remove(character._id)
-                                        },
-                                        onClick = { character -> viewModel.selectCharacter(character)
-                                            onCharacterClicked(character)},
-                                        onFavoriteClick = { char ->
-                                            viewModel.favourite(char)
-                                        },
-                                        onDeleteClick = { char ->
-                                            viewModel.deleteCharacter(char)
-                                        }
-                                    )
+                            if (isLandscape) {
+                                LazyVerticalGrid(
+
+                                    columns = GridCells.Fixed(2),
+                                    contentPadding = PaddingValues(8.dp)
+                                ) {
+
+                                    items(state.characters) { character ->
+                                        CharacterCard(
+                                            character = character,
+                                            isSelected = selectedIds.contains(character._id),
+                                            onCheckedChange = { isChecked ->
+                                                if (isChecked) selectedIds.add(character._id)
+                                                else selectedIds.remove(character._id)
+                                            },
+                                            onClick = {
+                                                onCharacterClicked(character)
+                                            },
+                                            onFavoriteClick = { char ->
+                                                viewModel.favourite(char)
+                                            },
+                                            onDeleteClick = { char ->
+                                                viewModel.deleteCharacter(char)
+                                            }
+                                        )
+                                    }
+                                }
+
+                            } else {
+                                LazyColumn(
+                                    contentPadding = PaddingValues(8.dp)
+                                ) {
+                                    items(state.characters) { character ->
+                                        CharacterCard(
+                                            character = character,
+                                            isSelected = selectedIds.contains(character._id),
+                                            onCheckedChange = { isChecked ->
+                                                if (isChecked) selectedIds.add(character._id)
+                                                else selectedIds.remove(character._id)
+                                            },
+                                            onClick = {
+                                                onCharacterClicked(character)
+                                            },
+                                            onFavoriteClick = { char ->
+                                                viewModel.favourite(char)
+                                            },
+                                            onDeleteClick = { char ->
+                                                viewModel.deleteCharacter(char)
+                                            }
+                                        )
+                                    }
                                 }
                             }
-                        }
 
+                        }
                     }
                 }
             }
         }
     }
-}
+
 @Composable
 fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () -> Unit,viewModel: DisneyAPIViewModel, onMenuClick: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(16.dp)
+            .clip(CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onMenuClick) {

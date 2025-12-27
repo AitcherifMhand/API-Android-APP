@@ -127,9 +127,12 @@ class DisneyAPIViewModel(
     val detailUiState = _detailUiState.asStateFlow()
 
     fun loadCharacterDetail(id: Int) {
+        val currentState = _detailUiState.value
+        if (currentState is DetailUiState.Success && currentState.character._id == id) {
+            return
+        }
         viewModelScope.launch {
             _detailUiState.value = DetailUiState.Loading
-
             getCharacterDetailsUseCase(id).fold(
                 onSuccess = { character ->
                     _detailUiState.value = DetailUiState.Success(character)

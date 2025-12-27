@@ -14,53 +14,25 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButtonDefaults.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 
-@Composable
-fun favouritesCharacterCard(character: DisneyCharacter){
-    Card() {
-        Row(
-            modifier = Modifier
-                .padding(16.dp)
-                .fillMaxWidth()
-        ) {
-            AsyncImage(
-                model = character.imageUrl,
-                contentDescription = character.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .size(80.dp)
-                    .background(color = MaterialTheme.colorScheme.primary)
-            )
-            Spacer(modifier = Modifier.width(16.dp))
-            Column {
 
-                Text(
-                    text = character.name,
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Icon(imageVector = Icons.Default.Favorite,
-                    contentDescription = "favorite")
-
-            }
-        }
-    }
-    }
 @Composable
 fun CharacterCard(
     character: DisneyCharacter,
@@ -73,39 +45,49 @@ fun CharacterCard(
 ) {
     Card(
         modifier = modifier
-            .padding(8.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
             .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
             .clickable { onClick(character) },
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
 
         Row(
             modifier = Modifier
-                .padding(16.dp)
-                .fillMaxWidth()
+                .padding(8.dp)
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Checkbox(
                 checked = isSelected,
-                onCheckedChange = onCheckedChange
+                onCheckedChange = onCheckedChange,
+                modifier = Modifier.padding(end = 8.dp)
             )
             AsyncImage(
                 model = character.imageUrl,
                 contentDescription = character.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(80.dp)
-                    .background(color = MaterialTheme.colorScheme.primary)
+                    .size(70.dp)
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
             )
             Spacer(modifier = Modifier.width(16.dp))
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
 
                 Text(
                     text = character.name,
                     style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Bold
                 )
                 Text(
-                        text = "More about this character",
-                        style = MaterialTheme.typography.bodySmall,
-                        maxLines = 2
+                    text = "More about this character",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2
                     )
 
             }
@@ -114,7 +96,7 @@ fun CharacterCard(
                 Icon(
                     imageVector = if (character.favourite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                     contentDescription = "Favorite",
-                    tint = if (character.favourite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = if (character.favourite) Color.Red else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -127,6 +109,7 @@ fun CharacterCard(
                 )
             }
         }
+
     }
 }
 
