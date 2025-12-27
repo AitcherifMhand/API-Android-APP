@@ -58,6 +58,10 @@ class DisneyAPIViewModel(
     private val _searchQuery = MutableStateFlow("")
     val searchQuery = _searchQuery.asStateFlow()
     private var currentSortType: SortType = SortType.NONE
+    
+    private val _isOffline = MutableStateFlow(false)
+    val isOffline = _isOffline.asStateFlow()
+
     init {
         viewModelScope.launch {
             context.dataStore.data
@@ -85,7 +89,7 @@ class DisneyAPIViewModel(
             SortType.NONE -> rawList
         }
 
-        _uiState.value = DisneyUIState.Success(sortedList)
+        _uiState.value = DisneyUIState.Success(sortedList, _isOffline.value)
     }
      fun getResults() {
          viewModelScope.launch {
@@ -93,10 +97,16 @@ class DisneyAPIViewModel(
              getCharactersUseCase().fold(
                  onSuccess = { (characters, isOffline) ->
                      rawList = characters
+                     _isOffline.value = isOffline
                      saveSort(currentSortType)
                  },
                  onFailure = { exception ->
-                     val message = if (exception is UnknownHostException) "Pas de connexion internet" else exception.message ?: "Erreur"
+                     val message = if (exception is UnknownHostException) {
+                         _isOffline.value = true
+                         "Pas de connexion internet"
+                     } else {
+                         exception.message ?: "Erreur"
+                     }
                      _uiState.value = DisneyUIState.Error(message)
                  }
              )
@@ -113,7 +123,7 @@ class DisneyAPIViewModel(
                 searchCharacterUseCase(query).fold(
                     onSuccess = { characters ->
                         rawList = characters
-                        _uiState.value = DisneyUIState.Success(characters)
+                        _uiState.value = DisneyUIState.Success(characters, _isOffline.value)
                     },
                     onFailure = { exception ->
                         _uiState.value = DisneyUIState.Error(exception.message ?: "Unknown Error")
@@ -156,7 +166,7 @@ class DisneyAPIViewModel(
                         )
                     }
                     _results.value = updatedList
-                    _uiState.value = DisneyUIState.Success(updatedList)
+                    _uiState.value = DisneyUIState.Success(updatedList, _isOffline.value)
                 },
                 onFailure = { e ->
                     Log.e("Favourite update Error", "database update failure")
@@ -176,7 +186,7 @@ class DisneyAPIViewModel(
                 _uiState.value = DisneyUIState.Loading
                 favouritesUseCase().fold(
                     onSuccess = { favs ->
-                        _uiState.value = DisneyUIState.Success(favs)
+                        _uiState.value = DisneyUIState.Success(favs, _isOffline.value)
                     },
                     onFailure = { e ->
                         _uiState.value = DisneyUIState.Error(e.message ?: "Erreur chargement favoris")
@@ -194,7 +204,7 @@ class DisneyAPIViewModel(
             val currentState = _uiState.value
             if (currentState is DisneyUIState.Success) {
                 val updatedList = currentState.characters.filter { it._id != character._id }
-                _uiState.value = DisneyUIState.Success(updatedList,currentState.isOffline)
+                _uiState.value = DisneyUIState.Success(updatedList, _isOffline.value)
             }
         }
     }
@@ -294,7 +304,7 @@ class DisneyAPIViewModel(
                 }
                 if (lastUpdatedList != null) {
                     _results.value = lastUpdatedList!!
-                    _uiState.value = DisneyUIState.Success(lastUpdatedList!!)
+                    _uiState.value = DisneyUIState.Success(lastUpdatedList!!, _isOffline.value)
                 } else {
                     getResults()
                 }

@@ -84,6 +84,7 @@ fun CharactersScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
+    val isOffline by viewModel.isOffline.collectAsState()
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     val selectedIds = remember { mutableStateListOf<Int>() }
@@ -102,7 +103,6 @@ fun CharactersScreen(
                         viewModel = viewModel,
                         onMenuClick = onMenuClick
                     )
-                    val isOffline = (uiState as? DisneyUIState.Success)?.isOffline == true
                     OnlineMode(isOffline = isOffline)
                 }
             },
