@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.Color
 val MidnightKingdomBlue = Color(0xFF1E2A45)
 val GlowGold = Color(0xFFEFAD0D)
 val StarWhite = Color(0xFFF2F4F7)
-val RoyalCastleBlue = Color(0xFF2476F6)
+val RoyalCastleBlue = Color(0xFF2B82F3)
 val GoldenWish = Color(0xFFF3C031)
 val CloudWhite = Color(0xFFFFFFFF)
 val LightBlue = Color(0xFF253351)
