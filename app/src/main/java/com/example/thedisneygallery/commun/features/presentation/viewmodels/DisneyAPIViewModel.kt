@@ -32,6 +32,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.example.thedisneygallery.commun.features.domain.usecases.DeleteCharacterUseCase
 import kotlinx.coroutines.flow.map
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -43,10 +44,12 @@ class DisneyAPIViewModel(
     private val getCharacterDetailsUseCase: GetCharacterDetailsUseCase,
     private val searchCharacterUseCase: searchCharacterUseCase,
     private val updateCharacterUseCase: updateCharacterUseCase,
-    private val favouritesUseCase: GetFavouriteCharactersUseCase
+    private val favouritesUseCase: GetFavouriteCharactersUseCase,
+    private val deleteCharacterUseCase: DeleteCharacterUseCase
 ) : ViewModel() {
 
-
+    enum class DisplayMode { ALL, FAVORITES }
+    private var currentMode = DisplayMode.ALL
     private val SORT_KEY = stringPreferencesKey("sort_mode")
     private var rawList: List<DisneyCharacter> = emptyList()
     private val _results = mutableStateOf<List<DisneyCharacter>>(listOf())
@@ -198,16 +201,27 @@ class DisneyAPIViewModel(
     fun selectCharacter(character: DisneyCharacter) {
         _detailUiState.value = DetailUiState.Success(character)
     }
-
-    fun deleteCharacter(character: DisneyCharacter) {
-        viewModelScope.launch {
-            val currentState = _uiState.value
-            if (currentState is DisneyUIState.Success) {
-                val updatedList = currentState.characters.filter { it._id != character._id }
-                _uiState.value = DisneyUIState.Success(updatedList, _isOffline.value)
-            }
+    private fun refreshList() {
+        when (currentMode) {
+            DisplayMode.ALL -> getResults()
+            DisplayMode.FAVORITES -> showFavouritesOnly()
         }
     }
+    fun setDisplayMode(mode: DisplayMode) {
+        currentMode = mode
+        refreshList()
+    }
+    fun deleteCharacter(character: DisneyCharacter) {
+        viewModelScope.launch {
+            deleteCharacterUseCase(character).fold(
+                onSuccess = {
+                    refreshList()
+                },
+                onFailure = { e -> _uiState.value = DisneyUIState.Error(e.message ?: "Erreur") }
+            )
+        }
+    }
+
     fun deleteCharacterList(ids: List<Int>) {
         val currentList = (_uiState.value as? DisneyUIState.Success)?.characters ?: return
 

@@ -30,5 +30,9 @@ class  GetFavouriteCharactersUseCase(private val repository: CharactersRepositor
     suspend operator fun invoke():Result<List<DisneyCharacter>>{
         return repository.getFavouriteCharacters()
     }
-
+}
+class DeleteCharacterUseCase(private val repository: CharactersRepository){
+    suspend operator fun invoke(character: DisneyCharacter):Result<Unit> {
+        return repository.deleteCharacter(character)
+    }
 }

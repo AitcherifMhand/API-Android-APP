@@ -88,5 +88,12 @@ class DisneyRepository(
             Result.failure(e)
         }
     }
-
+    override suspend fun deleteCharacter(character: DisneyCharacter): Result<Unit> {
+        return try {
+            daoCharacter.deleteCharacter(character)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

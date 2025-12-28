@@ -39,6 +39,7 @@ Implémentation du pattern **Repository** afin de respecter les consignes MVVM +
 **Pourquoi :**
 Analyse des stacktraces et aide à structurer le Repository.
 Analyser les appels api et pointer les bugs .
+Suggestions pour corriger un bug d'affichage dans le drawer
 Deboggage
 **Pour quelle partie :**
 
@@ -48,6 +49,7 @@ Deboggage
   * Diagnostic des erreurs `JsonDataException`
   * Corriger les intents qui se planter
   * corriger une error avec le search par rapport au DAO
+  * implementer une suggestions pour gerer m'affichage des données mis a jour par le viewmodel dans le view entre la route des favoris et la route all
 
 
 

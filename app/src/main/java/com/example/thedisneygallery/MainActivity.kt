@@ -52,12 +52,14 @@ class MainActivity : ComponentActivity() {
 
                                 when (route) {
                                     Routes.CharacterList.route -> {
+                                        disneyViewModel.setDisplayMode(DisneyAPIViewModel.DisplayMode.ALL)
                                         disneyViewModel.getResults()
                                         navController.navigate(Routes.CharacterList.route) {
                                             popUpTo(Routes.CharacterList.route) { inclusive = true }
                                         }
                                     }
                                     Routes.Favorites.route -> {
+                                        disneyViewModel.setDisplayMode(DisneyAPIViewModel.DisplayMode.FAVORITES)
                                         disneyViewModel.showFavouritesOnly()
                                         navController.navigate(Routes.Favorites.route) {
                                             popUpTo(Routes.CharacterList.route)

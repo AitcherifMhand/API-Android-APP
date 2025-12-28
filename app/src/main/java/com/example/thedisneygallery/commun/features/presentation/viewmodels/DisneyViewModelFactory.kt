@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.thedisneygallery.commun.features.characters.data.local.database.DisneyDatabase
 import com.example.thedisneygallery.commun.features.characters.data.remote.APIService
 import com.example.thedisneygallery.commun.features.domain.repository.DisneyRepository
+import com.example.thedisneygallery.commun.features.domain.usecases.DeleteCharacterUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharacterDetailsUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetCharactersUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.GetFavouriteCharactersUseCase
@@ -28,8 +29,9 @@ class DisneyViewModelFactory(private  val applicationContext: Context) : ViewMod
             val updateCharacterUseCase = updateCharacterUseCase(repositoryImpl)
             val searchCharacterUseCase = searchCharacterUseCase(repositoryImpl)
             val favouritesUseCase = GetFavouriteCharactersUseCase(repositoryImpl)
+            val deleteCharacterUseCase = DeleteCharacterUseCase(repositoryImpl)
             @Suppress("UNCHECKED_CAST")
-            return DisneyAPIViewModel(applicationContext ,useCase,detailUseCase, searchCharacterUseCase,updateCharacterUseCase,favouritesUseCase) as T
+            return DisneyAPIViewModel(applicationContext ,useCase,detailUseCase, searchCharacterUseCase,updateCharacterUseCase,favouritesUseCase,deleteCharacterUseCase) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }
