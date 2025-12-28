@@ -1,6 +1,7 @@
 package com.example.thedisneygallery.commun.features.presentation.view
 
 import android.content.res.Configuration
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
@@ -55,13 +57,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
+import com.example.thedisneygallery.ui.theme.GoldenWish
+import com.example.thedisneygallery.ui.theme.MidnightKingdomBlue
 import kotlinx.coroutines.selects.select
 
 @Composable
 fun OnlineMode(isOffline: Boolean) {
     val backgroundColor = if (isOffline) MaterialTheme.colorScheme.error else Color(0xFF4CAF50)
-    val statusText = if (isOffline) "Pas de connexion internet" else "Connecté"
-
+    val statusText = if (isOffline) "Pas de connexion internet" else "Connecté (Données actualisé)"
     Surface(
         color = backgroundColor.copy(alpha = 0.9f),
         modifier = Modifier
@@ -137,8 +140,18 @@ fun CharactersScreen(
                                 style = MaterialTheme.typography.bodyLarge
                             )
                             Spacer(modifier = Modifier.height(16.dp))
-                            Button(onClick = { viewModel.getResults() }) {
-                                Text("Réessayer")
+                            Button(
+                                onClick = { viewModel.getResults() },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = GoldenWish,
+                                    contentColor = MidnightKingdomBlue
+                                ),
+                                shape = CircleShape
+                            ) {
+                                Text(
+                                    text = "Réessayer",
+                                    style = MaterialTheme.typography.labelLarge
+                                )
                             }
                         }
                     }

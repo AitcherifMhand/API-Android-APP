@@ -168,6 +168,7 @@ class DisneyAPIViewModel(
                             currentDetailState.character.copy(favourite = newFavoriteStatus)
                         )
                     }
+                    refreshList()
                     _results.value = updatedList
                     _uiState.value = DisneyUIState.Success(updatedList, _isOffline.value)
                 },

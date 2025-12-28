@@ -19,7 +19,8 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = StarWhite,
     background = MidnightKingdomBlue,
     surface = LightBlue,
-    onSurface = StarWhite
+    onSurface = StarWhite,
+    error = BloodRed
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -33,7 +34,7 @@ private val LightColorScheme = lightColorScheme(
     onTertiary = Color.White,
     onBackground = Color(0xFF1C1B1F),
     onSurface = Color(0xFF1C1B1F),
-
+    error = LifeRed
 )
 
 @Composable

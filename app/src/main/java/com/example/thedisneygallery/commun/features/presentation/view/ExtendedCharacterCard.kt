@@ -191,7 +191,7 @@ fun DetailSection(title: String, items: List<String>) {
             letterSpacing = 1.1.sp
         )
         Text(
-            text = "No $title ",
+            text = "No $title",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.error,
             modifier = Modifier.padding(top = 4.dp),
