@@ -81,6 +81,8 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                     onClick = {
                         viewModel.exportFavouritesToJson(context)
                         expanded = false
+                        Toast.makeText(context, "Favorites successfully exported", Toast.LENGTH_SHORT).show()
+
                     }
                 ) {
                     Icon(Icons.Default.Share, contentDescription = "Export")

@@ -305,24 +305,14 @@ class DisneyAPIViewModel(
                 val adapter = moshi.adapter<List<DisneyCharacter>>(listType)
 
                 val importedList = adapter.fromJson(jsonString) ?: emptyList()
-                var lastUpdatedList: List<DisneyCharacter>? = null
 
                 importedList.forEach { character ->
                     updateCharacterUseCase(character, true).fold(
-                        onSuccess = { updatedList ->
-                            lastUpdatedList = updatedList
-                        },
-                        onFailure = { e ->
-                            Log.e("ImportJSON", "Failed to update character ${character.name}")
-                        }
+                        onSuccess = { /* no-op */ },
+                        onFailure = { e -> Log.e("ImportJSON", "Échec pour ${character.name}") }
                     )
                 }
-                if (lastUpdatedList != null) {
-                    _results.value = lastUpdatedList!!
-                    _uiState.value = DisneyUIState.Success(lastUpdatedList!!, _isOffline.value)
-                } else {
-                    getResults()
-                }
+                refreshList()
 
             } catch (e: Exception) {
                 Log.e("ImportJSON", "Error reading file", e)
