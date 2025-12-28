@@ -12,7 +12,9 @@ import com.example.thedisneygallery.commun.features.domain.usecases.GetFavourite
 import com.example.thedisneygallery.commun.features.domain.usecases.searchCharacterUseCase
 import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 
-
+/*
+* ViewModelFactory to create the ViewModel with the useCases and the applicationContext
+* */
 class DisneyViewModelFactory(private  val applicationContext: Context) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(DisneyAPIViewModel::class.java)) {

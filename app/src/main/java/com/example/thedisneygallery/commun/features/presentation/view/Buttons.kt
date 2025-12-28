@@ -70,7 +70,10 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .padding(end = 8.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            MaterialTheme.shapes.small
+                        )
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                         .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
@@ -93,7 +96,10 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .padding(end = 8.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            MaterialTheme.shapes.small
+                        )
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                         .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
@@ -115,7 +121,10 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .padding(end = 8.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            MaterialTheme.shapes.small
+                        )
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                         .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
@@ -138,7 +147,10 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .padding(end = 8.dp)
-                        .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant,
+                            MaterialTheme.shapes.small
+                        )
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                         .shadow(2.dp, MaterialTheme.shapes.medium)
                 )
@@ -261,12 +273,16 @@ fun filteringDropdownMenu(viewModel: DisneyAPIViewModel) {
             .padding(16.dp)
     ) {
         IconButton(onClick = { expanded = !expanded }) {
-            Icon(Icons.Default.Build, contentDescription = "Filter by")
+            Icon(Icons.Default.MoreVert, contentDescription = "Filter by")
         }
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
+            DropdownMenuItem(
+                text = { Text("No filter") },
+                onClick = { /* no-op */}
+            )
             DropdownMenuItem(
                 text = { Text("Name") },
                 onClick = {

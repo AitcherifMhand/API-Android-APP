@@ -193,7 +193,7 @@ fun DetailSection(title: String, items: List<String>) {
         Text(
             text = "No $title ",
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.tertiary,
+            color = MaterialTheme.colorScheme.error,
             modifier = Modifier.padding(top = 4.dp),
             lineHeight = 24.sp
         )

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -91,7 +92,8 @@ fun CharactersScreen(
         Scaffold(
             topBar = {
                 Column(modifier = Modifier
-                    .background(MaterialTheme.colorScheme.primary),
+                    .background(MaterialTheme.colorScheme.primary)
+                    .statusBarsPadding(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
 
@@ -211,7 +213,7 @@ fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () ->
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(horizontal = 8.dp, vertical = 4.dp)
             .clip(CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -228,10 +230,14 @@ fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () ->
                 )
             },
             label = { Text("search") },
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier
+                .padding(16.dp)
+                .weight(1f),
             singleLine = true,
             shape = MaterialTheme.shapes.medium
         )
-        filteringDropdownMenu(viewModel)
+        Box(modifier = Modifier.padding(start = 4.dp)) {
+            filteringDropdownMenu(viewModel)
+        }
     }
 }

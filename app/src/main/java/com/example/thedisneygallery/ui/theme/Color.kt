@@ -1,7 +1,7 @@
 package com.example.thedisneygallery.ui.theme
 
 import androidx.compose.ui.graphics.Color
-
+// Colors named to follow the disney theme
 val MidnightKingdomBlue = Color(0xFF1E2A45)
 val GlowGold = Color(0xFFEFAD0D)
 val StarWhite = Color(0xFFF2F4F7)

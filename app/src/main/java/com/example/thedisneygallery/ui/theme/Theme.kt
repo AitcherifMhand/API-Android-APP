@@ -56,6 +56,7 @@ fun TheDisneyGalleryTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        content = content
+        content = content,
+
     )
 }

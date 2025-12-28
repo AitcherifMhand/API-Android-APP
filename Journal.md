@@ -38,6 +38,7 @@ Implémentation du pattern **Repository** afin de respecter les consignes MVVM +
 
 **Pourquoi :**
 Analyse des stacktraces et aide à structurer le Repository.
+Analyser les appels api et pointer les bugs .
 Deboggage
 **Pour quelle partie :**
 

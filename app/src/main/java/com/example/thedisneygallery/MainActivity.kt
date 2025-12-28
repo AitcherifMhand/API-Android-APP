@@ -72,7 +72,6 @@ class MainActivity : ComponentActivity() {
 
                         // ROUTE 1 : CharacterList
                         composable(Routes.CharacterList.route) {
-                            LaunchedEffect(Unit) { disneyViewModel.getResults() }
                             CharactersScreen(
                                 viewModel = disneyViewModel,
                                 onCharacterClicked = { character ->
@@ -84,7 +83,6 @@ class MainActivity : ComponentActivity() {
 
                         // ROUTE 2 : FAVORIS
                         composable(Routes.Favorites.route) {
-                            LaunchedEffect(Unit) { disneyViewModel.showFavouritesOnly() }
                             CharactersScreen(
                                 viewModel = disneyViewModel,
                                 onCharacterClicked = { character ->
