@@ -167,11 +167,14 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
         }
         FloatingActionButton(
             onClick = { expanded = !expanded },
-            containerColor = MaterialTheme.colorScheme.tertiary
+            containerColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary
         ) {
             Icon(
                 imageVector = if (expanded) Icons.Default.Clear else Icons.Default.Add,
-                contentDescription = "Actions"
+                contentDescription = "Actions",
+                tint = MaterialTheme.colorScheme.onSecondary
+
             )
         }
     }

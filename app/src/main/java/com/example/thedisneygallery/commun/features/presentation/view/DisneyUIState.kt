@@ -42,7 +42,7 @@ fun DisneyDrawerContent(
         HorizontalDivider()
 
         NavigationDrawerItem(
-            label = { Text(text = "Tous les personnages") },
+            label = { Text(text = "All Characters") },
             selected = currentRoute == Routes.CharacterList.route,
             onClick = { onDestinationClicked(Routes.CharacterList.route) },
             icon = { Icon(Icons.Default.Menu, contentDescription = null) },
@@ -50,7 +50,7 @@ fun DisneyDrawerContent(
         )
 
         NavigationDrawerItem(
-            label = { Text(text = "Mes Favoris") },
+            label = { Text(text = "My Favourites") },
             selected = currentRoute == Routes.Favorites.route,
             onClick = { onDestinationClicked(Routes.Favorites.route) },
             icon = { Icon(Icons.Default.Favorite, contentDescription = null) },

@@ -64,7 +64,7 @@ import kotlinx.coroutines.selects.select
 @Composable
 fun OnlineMode(isOffline: Boolean) {
     val backgroundColor = if (isOffline) MaterialTheme.colorScheme.error else Color(0xFF4CAF50)
-    val statusText = if (isOffline) "Pas de connexion internet" else "Connecté (Données actualisé)"
+    val statusText = if (isOffline) "No Internet connection" else "Connected (Data fetched)"
     Surface(
         color = backgroundColor.copy(alpha = 0.9f),
         modifier = Modifier
