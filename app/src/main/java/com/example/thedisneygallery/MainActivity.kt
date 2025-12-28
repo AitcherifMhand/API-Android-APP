@@ -53,7 +53,6 @@ class MainActivity : ComponentActivity() {
                                 when (route) {
                                     Routes.CharacterList.route -> {
                                         disneyViewModel.setDisplayMode(DisneyAPIViewModel.DisplayMode.ALL)
-                                        disneyViewModel.getResults()
                                         navController.navigate(Routes.CharacterList.route) {
                                             popUpTo(Routes.CharacterList.route) { inclusive = true }
                                         }

@@ -283,7 +283,7 @@ fun filteringDropdownMenu(viewModel: DisneyAPIViewModel) {
             onDismissRequest = { expanded = false }
         ) {
             DropdownMenuItem(
-                text = { Text("No filter") },
+                text = { Text("Filter by :") },
                 onClick = { /* no-op */}
             )
             DropdownMenuItem(
