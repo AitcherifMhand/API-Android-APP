@@ -24,9 +24,16 @@ class DisneyRepository(
         return try {
             val response = apiService.getAllCharacters()
             val remoteCharacters = response.data
-            daoCharacter.insertAllCharacters(remoteCharacters)
-
-            Result.success(Pair(response.data, false))
+            val favoriteIds = daoCharacter.getFavouriteCharacters().map { it._id }.toSet()
+            val mergedCharacters = remoteCharacters.map { character ->
+                if (character._id in favoriteIds) {
+                    character.copy(favourite = true)
+                } else {
+                    character
+                }
+            }
+            daoCharacter.insertAllCharacters(mergedCharacters)
+            Result.success(Pair(mergedCharacters, false))
 
         } catch (e: Exception) {
             val localCharacters = daoCharacter.getAllCharacters()
