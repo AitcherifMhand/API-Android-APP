@@ -1,7 +1,6 @@
 package com.example.thedisneygallery.commun.features.presentation.view
 
 import android.content.Intent
-import android.graphics.drawable.Icon
 import android.net.Uri
 import android.util.Log
 import android.widget.Toast
@@ -12,12 +11,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -36,14 +32,8 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat.startActivity
-import androidx.room.util.query
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
-import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
-import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-
 /*
 * Composable for an expandable floating action buttons list
 * each button is responisble for it's own task such as exporting and importing favurites in json format

@@ -6,12 +6,11 @@ import com.example.thedisneygallery.commun.features.characters.data.remote.Disne
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import android.util.Log
 import com.example.thedisneygallery.commun.features.characters.data.local.dao.DisneyCharacterDao
-import com.example.thedisneygallery.commun.features.domain.model.DisneyIDJSON
-import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
-import java.io.IOException
-import java.net.UnknownHostException
 
-
+/**
+ * Repository class for fetching and managing Disney characters.
+ *
+ */
 class DisneyRepository(
     private val apiService: DisneyAPIService,
     private val daoCharacter: DisneyCharacterDao
@@ -20,6 +19,11 @@ class DisneyRepository(
         Log.d("Creation de DisneyRepository", "Successfully Created")
     }
 
+    /**
+     * Fetches a list of Disney characters from the API and updates the local database.
+     * if the API call fails, it tries to fetch data from the local database.
+     * and merges new data with the existing ones to keep track of favourites and not lose them every update
+     */
     override suspend fun getCharacters(): Result<Pair<List<DisneyCharacter>, Boolean>> {
         return try {
             val response = apiService.getAllCharacters()
@@ -46,6 +50,11 @@ class DisneyRepository(
         }
     }
 
+    /**
+     * Fetches a single Disney character by its ID from the API and updates the local database.
+     * if the API call fails, it tries to fetch data from the local database.
+     * and merges new data with the existing ones to keep track of favourites and not lose them every update
+     */
     override suspend fun getCharacterById(id: Int): Result<DisneyCharacter> {
         return try {
             val response = apiService.getCharacterByID(id)
@@ -67,7 +76,10 @@ class DisneyRepository(
         }
     }
 
-
+    /**
+     * Updates a character's favourite status in the local database.
+     *
+     */
     override suspend fun updateCharacter(character: DisneyCharacter,favourite: Boolean): Result<List<DisneyCharacter>> {
         return try {
             daoCharacter.updateCharacterFavourite(character._id,favourite)
@@ -78,6 +90,11 @@ class DisneyRepository(
             Result.failure(e)
         }
     }
+
+    /**
+     * Searches for characters in the local database based on a given query.
+     *
+     */
    override suspend fun searchCharacter(query: String): Result<List<DisneyCharacter>> {
        return try {
            val result = daoCharacter.searchCharacter(query)
@@ -87,6 +104,11 @@ class DisneyRepository(
            Result.failure(e)
        }
    }
+
+    /**
+     * Retrieves a list of favourite characters from the local database.
+     *
+     */
     override suspend fun getFavouriteCharacters(): Result<List<DisneyCharacter>> {
         return try {
             val result = daoCharacter.getFavouriteCharacters()
@@ -95,6 +117,11 @@ class DisneyRepository(
             Result.failure(e)
         }
     }
+
+    /**
+     * Deletes a character from the local database.
+     *
+     */
     override suspend fun deleteCharacter(character: DisneyCharacter): Result<Unit> {
         return try {
             daoCharacter.deleteCharacter(character)

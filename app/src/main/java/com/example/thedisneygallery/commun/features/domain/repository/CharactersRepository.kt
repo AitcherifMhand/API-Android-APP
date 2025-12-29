@@ -1,7 +1,6 @@
 package com.example.thedisneygallery.commun.features.domain.repository
 
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
-import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 
 /**
  * Interface defining the repository contract for fetching and managing Disney characters.

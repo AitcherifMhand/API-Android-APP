@@ -37,7 +37,12 @@ import kotlinx.coroutines.flow.map
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
+// enum class for sorting characters
 enum class SortType { NONE, AZ, FILMS, GAMES, PARKS }
+
+/**
+ * ViewModel class for managing Disney characters and their details.
+ */
 class DisneyAPIViewModel(
     private val context: Context,
     private val getCharactersUseCase: GetCharactersUseCase,
@@ -47,7 +52,7 @@ class DisneyAPIViewModel(
     private val favouritesUseCase: GetFavouriteCharactersUseCase,
     private val deleteCharacterUseCase: DeleteCharacterUseCase
 ) : ViewModel() {
-
+    // enum class for managing display modes
     enum class DisplayMode { ALL, FAVORITES }
     private var currentMode = DisplayMode.ALL
     private val SORT_KEY = stringPreferencesKey("sort_mode")
@@ -82,6 +87,9 @@ class DisneyAPIViewModel(
         getResults()
     }
 
+    /**
+     * Saves the current sorting preference to DataStore.
+     */
     private fun saveSort(sortType: SortType) {
         if (rawList.isEmpty() && _uiState.value is DisneyUIState.Loading) return
 
@@ -100,6 +108,12 @@ class DisneyAPIViewModel(
         }
 
         _uiState.value = DisneyUIState.Success(sorted, _isOffline.value)    }
+
+    /**
+     * Fetches the initial list of Disney characters from the API.
+     * uses the last used sorting for the list and saves it to DataStore
+     * sees if the app is online or not in case the data isn't retrieved and nothing is saved in the local database
+     */
      fun getResults() {
          viewModelScope.launch {
              _uiState.value = DisneyUIState.Loading
@@ -122,6 +136,9 @@ class DisneyAPIViewModel(
          }
     }
 
+    /**
+     * Updates the search query and performs a search based on the new query.
+     */
     fun onSearchQueryChanged(query: String) {
         _searchQuery.value = query
         viewModelScope.launch() {
@@ -145,6 +162,9 @@ class DisneyAPIViewModel(
     private val _detailUiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val detailUiState = _detailUiState.asStateFlow()
 
+    /**
+     * Loads the details of a specific Disney character by its ID.
+     */
     fun loadCharacterDetail(id: Int) {
         val currentState = _detailUiState.value
         if (currentState is DetailUiState.Success && currentState.character._id == id) {
@@ -163,6 +183,9 @@ class DisneyAPIViewModel(
         }
     }
 
+    /**
+     * Updates the favourite status of a Disney character.
+     */
     fun favourite(character: DisneyCharacter) {
         viewModelScope.launch {
             val newFavoriteStatus = !character.favourite
@@ -184,6 +207,10 @@ class DisneyAPIViewModel(
             )
         }
     }
+
+    /**
+     * Updates the favourite status of multiple Disney characters through a list of their ids.
+     */
     fun favouriteList(ids: List<Int>) {
         val currentList = (_uiState.value as? DisneyUIState.Success)?.characters ?: return
 
@@ -191,6 +218,10 @@ class DisneyAPIViewModel(
             favourite(character)
         }
     }
+
+    /**
+     * Loads the list of favourite Disney characters from the local database.
+     */
     fun showFavouritesOnly() {
             viewModelScope.launch {
                 _uiState.value = DisneyUIState.Loading
@@ -205,19 +236,27 @@ class DisneyAPIViewModel(
             }
         }
 
-    fun selectCharacter(character: DisneyCharacter) {
-        _detailUiState.value = DetailUiState.Success(character)
-    }
+    /**
+     * Refreshes the list based on the current display mode.
+     */
     private fun refreshList() {
         when (currentMode) {
             DisplayMode.ALL -> getResults()
             DisplayMode.FAVORITES -> showFavouritesOnly()
         }
     }
+
+    /**
+     * Sets the current display mode and refreshes the list based on it.
+     */
     fun setDisplayMode(mode: DisplayMode) {
         currentMode = mode
         refreshList()
     }
+
+    /**
+     * Deletes a Disney character from the local database and refreshes the list
+     */
     fun deleteCharacter(character: DisneyCharacter) {
         viewModelScope.launch {
             deleteCharacterUseCase(character).fold(
@@ -229,6 +268,9 @@ class DisneyAPIViewModel(
         }
     }
 
+    /**
+     * Deletes a list of Disney characters from the local database using a list of their ids
+     */
     fun deleteCharacterList(ids: List<Int>) {
         val currentList = (_uiState.value as? DisneyUIState.Success)?.characters ?: return
 
@@ -236,7 +278,7 @@ class DisneyAPIViewModel(
             deleteCharacter(character)
         }
     }
-
+    // Sort functions
     fun sortCharactersAZ() {
         saveSortPreference(SortType.AZ)
     }
@@ -253,6 +295,9 @@ class DisneyAPIViewModel(
         saveSortPreference(SortType.PARKS)
     }
 
+    /**
+     * Saves the current sorting preference to DataStore.
+     */
     private fun saveSortPreference(sortType: SortType) {
         viewModelScope.launch {
             context.dataStore.edit { settings ->
@@ -260,6 +305,10 @@ class DisneyAPIViewModel(
             }
         }
     }
+
+    /**
+     * Exports the list of favourite Disney characters to a JSON file and saves it to the Downloads folder.
+     */
     fun exportFavouritesToJson(context: Context) {
         viewModelScope.launch {
             favouritesUseCase().fold(
@@ -291,6 +340,9 @@ class DisneyAPIViewModel(
         }
     }
 
+    /**
+     * Imports a list of Disney characters from a JSON file and updates them in the local database.
+     */
     fun importFavouritesFromJSON(context: Context, uri: Uri) {
         viewModelScope.launch {
             try {

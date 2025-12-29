@@ -1,20 +1,19 @@
 package com.example.thedisneygallery.commun.features.presentation.view
 
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
-import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import androidx.navigation.NamedNavArgument
 sealed class Routes(val route: String) {
+    /// Route for the character list screen
 
     data object CharacterList : Routes("list")
+    // Route for the favorites screen
     data object Favorites : Routes("favorites")
 
-
+    /**
+     * Route for character details with a  argument for the character ID.
+     */
     data class Details(val id: Int) : Routes("details/$id") {
         companion object {
             const val ARG_ID = "characterId"

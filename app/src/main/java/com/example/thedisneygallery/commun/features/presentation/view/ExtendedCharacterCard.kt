@@ -1,6 +1,5 @@
 package com.example.thedisneygallery.commun.features.presentation.view
 
-import android.R
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,13 +23,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SearchBarDefaults.colors
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -42,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
-import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import com.example.thedisneygallery.commun.features.presentation.viewmodels.DisneyAPIViewModel
 import com.example.thedisneygallery.ui.theme.GlowGold
 import com.example.thedisneygallery.ui.theme.MidnightKingdomBlue

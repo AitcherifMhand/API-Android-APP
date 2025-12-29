@@ -1,6 +1,5 @@
 package com.example.thedisneygallery.commun.features.characters.data.remote
 
-import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 import com.example.thedisneygallery.commun.features.domain.model.DisneyIDJSON
 import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 import com.squareup.moshi.Moshi

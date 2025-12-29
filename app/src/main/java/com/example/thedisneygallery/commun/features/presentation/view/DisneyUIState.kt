@@ -15,19 +15,32 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
-import com.example.thedisneygallery.commun.features.domain.model.DisneyJSON
 
+/**
+ * Sealed interface representing the UI state for Disney characters(getall()).
+ * Contains three states: Loading, Success, and Error.
+ */
 sealed interface DisneyUIState {
     object Loading : DisneyUIState
     data class Success(val characters: List<DisneyCharacter>,val isOffline: Boolean = false) : DisneyUIState
     data class Error(val message: String) : DisneyUIState
 
 }
+
+/**
+ * Sealed interface representing the UI state for character details (getDetail(id)).
+ * Contains three states: Loading, Success, and Error.
+ */
 sealed interface DetailUiState {
     data object Loading : DetailUiState
     data class Success(val character: DisneyCharacter) : DetailUiState
     data class Error(val message: String) : DetailUiState
 }
+
+/**
+ * Composable function representing the drawer content for the Disney gallery app.
+ * includes navigation items for all characters and favorites.
+ */
 @Composable
 fun DisneyDrawerContent(
     onDestinationClicked: (String) -> Unit,
