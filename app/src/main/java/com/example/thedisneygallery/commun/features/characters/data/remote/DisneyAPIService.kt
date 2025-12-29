@@ -10,6 +10,9 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Path
 
+/**
+ * Interface defining the API service for fetching Disney characters.
+ */
 public interface DisneyAPIService {
     @GET("character")
     suspend fun getAllCharacters(): DisneyJSON

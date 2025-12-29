@@ -41,6 +41,7 @@ private val LightColorScheme = lightColorScheme(
 fun TheDisneyGalleryTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
+    // disabled to use only custom dark and light modes colors
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

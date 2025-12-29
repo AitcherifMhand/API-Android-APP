@@ -2,6 +2,10 @@ package com.example.thedisneygallery.commun.features.characters.data.local.conve
 
 import androidx.room.TypeConverter
 
+/**
+ * Type converter class for Room database.
+ * Converts a list of strings to a comma-separated string
+ */
 class StringListConverter {
     @TypeConverter
     fun fromString(value: String?): List<String> {

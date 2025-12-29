@@ -8,7 +8,10 @@ import androidx.room.Query
 import androidx.room.Update
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 
-
+/**
+ * Data access object (DAO) interface for the Disney character entity.
+ * Provides SQL queries to get, insert, update, and delete data with the local database.
+ */
 @Dao
 interface DisneyCharacterDao{
     @Query("SELECT * FROM Disney_Character")

@@ -14,7 +14,9 @@ import com.example.thedisneygallery.commun.features.domain.usecases.searchCharac
 import com.example.thedisneygallery.commun.features.domain.usecases.updateCharacterUseCase
 
 /*
-* ViewModelFactory to create the ViewModel with the useCases and the applicationContext
+* ViewModelFactory class to create the ViewModel with the useCases and the applicationContext as parameters.
+ * This factory handles the manual dependency injection for the ViewModel
+ *
 * */
 class DisneyViewModelFactory(private  val applicationContext: Context) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {

@@ -9,6 +9,9 @@ import com.example.thedisneygallery.commun.features.characters.data.local.conver
 import com.example.thedisneygallery.commun.features.characters.data.local.dao.DisneyCharacterDao
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 
+/**
+ * Room database class for the Disney characters to save them in local storage
+ */
 @Database(entities = [DisneyCharacter::class], version = 1, exportSchema = false)
 @TypeConverters(StringListConverter::class)
 abstract class DisneyDatabase : RoomDatabase() {

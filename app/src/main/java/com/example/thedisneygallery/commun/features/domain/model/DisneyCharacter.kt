@@ -4,6 +4,11 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
+/**
+ * Data class representing a Disney character.
+ * used to fetch characters more accurately
+ * used as entity for the local database and as data model for the API response
+ */
 @Entity(tableName = "Disney_Character")
 data class DisneyCharacter(
     @PrimaryKey(autoGenerate = false)

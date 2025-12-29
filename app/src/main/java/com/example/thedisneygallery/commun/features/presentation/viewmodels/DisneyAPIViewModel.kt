@@ -87,9 +87,15 @@ class DisneyAPIViewModel(
 
         val sorted = when (sortType) {
             SortType.AZ -> rawList.sortedBy { it.name }
-            SortType.FILMS -> rawList.sortedByDescending { it.films.size }
-            SortType.GAMES -> rawList.sortedByDescending { it.videoGames.size }
-            SortType.PARKS -> rawList.sortedByDescending { it.parkAttractions.size }
+            SortType.FILMS -> rawList.sortedByDescending { character ->
+                character.films.count { it.isNotBlank() }
+            }
+            SortType.GAMES -> rawList.sortedByDescending { character ->
+                character.videoGames.count { it.isNotBlank() }
+            }
+            SortType.PARKS -> rawList.sortedByDescending { character ->
+                character.parkAttractions.count { it.isNotBlank() }
+            }
             SortType.NONE -> rawList
         }
 

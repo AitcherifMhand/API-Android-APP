@@ -69,6 +69,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 ) {
+                    // Navigation host
                     NavHost(navController = navController, startDestination = Routes.CharacterList.route) {
 
                         // ROUTE 1 : CharacterList
@@ -99,7 +100,7 @@ class MainActivity : ComponentActivity() {
                             arguments = Routes.Details.arguments
                         ) { backStackEntry ->
                             val charId = Routes.Details.getIdFromEntry(backStackEntry)
-                                disneyViewModel.loadCharacterDetail(charId)
+                            disneyViewModel.loadCharacterDetail(charId)
                             CharacterDetailScreen(
                                 viewModel = disneyViewModel,
                                 onBackClick = { navController.popBackStack() }

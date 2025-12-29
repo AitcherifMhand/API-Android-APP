@@ -61,6 +61,10 @@ import com.example.thedisneygallery.ui.theme.GoldenWish
 import com.example.thedisneygallery.ui.theme.MidnightKingdomBlue
 import kotlinx.coroutines.selects.select
 
+/*
+* Banner that tells the user if he is online or not
+* Green if yes, otherwise red
+* */
 @Composable
 fun OnlineMode(isOffline: Boolean) {
     val backgroundColor = if (isOffline) MaterialTheme.colorScheme.error else Color(0xFF4CAF50)
@@ -80,6 +84,11 @@ fun OnlineMode(isOffline: Boolean) {
         )
     }
 }
+/*
+* Main screen that turns the data into a list of character cards according to the screeen rotation in either grid or list mode
+* takes a searchbar and a floating action button list
+* takes the viewmodel as a parameter
+* */
 @Composable
 fun CharactersScreen(
     viewModel: DisneyAPIViewModel = viewModel(),
@@ -221,6 +230,10 @@ fun CharactersScreen(
         }
     }
 
+
+/*
+* composable of a search bar amongside a filtering dropdown menu to filter and search accurately the data through a query passed in the parameters
+* */
 @Composable
 fun SearchBar(query: String, onQueryChanged: (String) -> Unit,onSortClick: () -> Unit,viewModel: DisneyAPIViewModel, onMenuClick: () -> Unit = {}) {
     Row(

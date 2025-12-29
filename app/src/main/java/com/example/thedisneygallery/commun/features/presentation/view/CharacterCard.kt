@@ -32,7 +32,11 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.thedisneygallery.commun.features.domain.model.DisneyCharacter
 
-
+/*
+* The main Card that presents the list that we get from the api
+* along with the functionalities that we could apply on the data such as adding to favourites and deletion, selecting multiple etc...
+* used in the main screen
+* */
 @Composable
 fun CharacterCard(
     character: DisneyCharacter,

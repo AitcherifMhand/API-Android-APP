@@ -44,7 +44,12 @@ import com.example.thedisneygallery.commun.features.presentation.viewmodels.Disn
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
-
+/*
+* Composable for an expandable floating action buttons list
+* each button is responisble for it's own task such as exporting and importing favurites in json format
+* and deleting and favouriting/unfavouriting multtiple selected elemnts from the character list
+* takes a list of selected ids from the checked elements and a viewModel as parameters
+* */
 @Composable
 fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelection: () -> Unit ) {
     var expanded by remember { mutableStateOf(false) }
@@ -181,13 +186,18 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
         }
     }
 }
+/*
+* Container for three composables withh each one having a different functionnality
+* */
 @Composable
 fun ButtonList(character: DisneyCharacter, onFavoriteClick: (DisneyCharacter) -> Unit,onDeleteClick: (DisneyCharacter) -> Unit) {
     favouriteBtn(favourite = character.favourite, onClick = {onFavoriteClick(character)})
     CopyandPaste(character.name)
     DeleteCharacter(onClick = { onDeleteClick(character) })
 }
-
+/*
+* Composable for a button that handles the favourite/unfavourite task and logs the result
+* */
 @Composable
 fun favouriteBtn(favourite: Boolean, onClick: () -> Unit) {
     Column() {
@@ -198,7 +208,9 @@ fun favouriteBtn(favourite: Boolean, onClick: () -> Unit) {
 
     }
 }
-
+/*
+* Composable that copies the name of the character to the clipboard
+* */
 @Composable
 fun CopyandPaste(characterName: String) {
     val clipboardManager = LocalClipboardManager.current
@@ -213,7 +225,9 @@ fun CopyandPaste(characterName: String) {
         Text(text = "Copy and paste")
     }
 }
-
+/*
+* Composable that handles the deletion of a character from the list locally
+* */
 @Composable
 fun DeleteCharacter(onClick: () -> Unit) {
     Button(
