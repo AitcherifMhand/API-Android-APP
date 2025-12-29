@@ -165,6 +165,7 @@ fun CharacterDetailContent(character: DisneyCharacter, viewModel: DisneyAPIViewM
 }
 @Composable
 fun DetailSection(title: String, items: List<String>) {
+    val items = items.filter { it.isNotBlank() }
     if (items.isNotEmpty()) {
         Spacer(modifier = Modifier.height(12.dp))
         Text(
@@ -181,7 +182,7 @@ fun DetailSection(title: String, items: List<String>) {
             modifier = Modifier.padding(top = 4.dp),
             lineHeight = 24.sp
         )
-    }else{
+    }else {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = title.uppercase(),

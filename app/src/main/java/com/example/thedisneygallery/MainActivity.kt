@@ -99,11 +99,7 @@ class MainActivity : ComponentActivity() {
                             arguments = Routes.Details.arguments
                         ) { backStackEntry ->
                             val charId = Routes.Details.getIdFromEntry(backStackEntry)
-
-                            LaunchedEffect(charId) {
                                 disneyViewModel.loadCharacterDetail(charId)
-                            }
-
                             CharacterDetailScreen(
                                 viewModel = disneyViewModel,
                                 onBackClick = { navController.popBackStack() }

@@ -12,14 +12,21 @@ data class DisneyCharacter(
     val allies: List<String>,
     @ColumnInfo(name = "enemies")
     val enemies: List<String>,
-
+    @ColumnInfo(name = "films")
     val films: List<String>,
+    @ColumnInfo(name = "imageUrl")
     val imageUrl: String?,
+    @ColumnInfo(name = "name")
     val name: String,
+    @ColumnInfo(name = "parkAttractions")
     val parkAttractions: List<String>,
+    @ColumnInfo(name = "shortFilms")
     val shortFilms: List<String>,
+    @ColumnInfo(name = "tvShows")
     val tvShows: List<String>,
+    @ColumnInfo(name = "url")
     val url: String,
+    @ColumnInfo(name = "videoGames")
     val videoGames: List<String>,
     @ColumnInfo(name = "favourite")
     var favourite: Boolean=false

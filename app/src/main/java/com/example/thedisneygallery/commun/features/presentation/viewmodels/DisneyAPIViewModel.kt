@@ -81,19 +81,19 @@ class DisneyAPIViewModel(
         }
         getResults()
     }
-    private fun saveSort(sortType: SortType) {
-        if (rawList.isEmpty()) return
 
-        val sortedList = when (sortType) {
+    private fun saveSort(sortType: SortType) {
+        if (rawList.isEmpty() && _uiState.value is DisneyUIState.Loading) return
+
+        val sorted = when (sortType) {
             SortType.AZ -> rawList.sortedBy { it.name }
-            SortType.FILMS -> rawList.sortedByDescending { it.films.isNotEmpty() }
-            SortType.GAMES -> rawList.sortedByDescending { it.videoGames.isNotEmpty() }
-            SortType.PARKS -> rawList.sortedByDescending { it.parkAttractions.isNotEmpty() }
+            SortType.FILMS -> rawList.sortedByDescending { it.films.size }
+            SortType.GAMES -> rawList.sortedByDescending { it.videoGames.size }
+            SortType.PARKS -> rawList.sortedByDescending { it.parkAttractions.size }
             SortType.NONE -> rawList
         }
 
-        _uiState.value = DisneyUIState.Success(sortedList, _isOffline.value)
-    }
+        _uiState.value = DisneyUIState.Success(sorted, _isOffline.value)    }
      fun getResults() {
          viewModelScope.launch {
              _uiState.value = DisneyUIState.Loading

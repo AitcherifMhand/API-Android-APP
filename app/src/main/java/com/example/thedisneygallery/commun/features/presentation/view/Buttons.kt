@@ -66,7 +66,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                 modifier = Modifier.padding(end = 4.dp)
             ) {
                 Text(
-                    text = "Export JSON",
+                    text = "Export Favourites",
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .padding(end = 8.dp)
@@ -94,7 +94,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                 modifier = Modifier.padding(end = 4.dp)
             ) {
                 Text(
-                    text = "Import JSON",
+                    text = "Import Favourites",
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .padding(end = 8.dp)
@@ -119,7 +119,7 @@ fun ActionList(viewModel: DisneyAPIViewModel,selectedIds: List<Int>,onClearSelec
                 modifier = Modifier.padding(end = 4.dp)
             ) {
                 Text(
-                    text = "Favourite Multiple",
+                    text = "favourite/unfavourite Multiple",
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .padding(end = 8.dp)
