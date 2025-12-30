@@ -1,7 +1,7 @@
 package com.example.thedisneygallery.commun.features.domain.model
 
 /**
- * Data class representing a Disney character.
+ * Data class representing a DisneyAPI call response.
  */
 data class DisneyJSON(
     val `data`: List<DisneyCharacter>,
