@@ -158,7 +158,7 @@ fun CharactersScreen(
                                 shape = CircleShape
                             ) {
                                 Text(
-                                    text = "Réessayer",
+                                    text = "Reload",
                                     style = MaterialTheme.typography.labelLarge
                                 )
                             }

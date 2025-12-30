@@ -212,7 +212,7 @@ fun CopyandPaste(characterName: String) {
             Toast.makeText(context, "Copié : $textToCopy", Toast.LENGTH_SHORT).show()
         }
         ) {
-        Text(text = "Copy and paste")
+        Text(text = "Copy")
     }
 }
 /*

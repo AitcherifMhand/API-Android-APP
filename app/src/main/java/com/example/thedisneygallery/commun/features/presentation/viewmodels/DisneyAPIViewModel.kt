@@ -126,7 +126,7 @@ class DisneyAPIViewModel(
                  onFailure = { exception ->
                      val message = if (exception is UnknownHostException) {
                          _isOffline.value = true
-                         "Pas de connexion internet"
+                         "No data available"
                      } else {
                          exception.message ?: "Erreur"
                      }
